@@ -1,0 +1,29 @@
+id: radar-presence-fall
+name: Radarový senzor přítomnosti s detekcí pádu
+category: binary_sensor
+# Skutečně pořízený kus: SMARSECUR mmWave 24GHz radar s detekcí lidské
+# přítomnosti a pádu (Tuya Zigbee). Detekce pádu je klíčová pro asistivní scénáře.
+expected_models:
+  - TS0601
+
+capabilities:
+  occupancy:
+    component: binary_sensor
+    device_class: occupancy
+    source_property: presence
+    value_type: boolean
+
+  fall:
+    component: binary_sensor
+    device_class: safety
+    source_property: fall_alarm
+    value_type: boolean
+
+  illuminance:
+    component: sensor
+    device_class: illuminance
+    unit: lx
+    source_property: illuminance
+    value_type: number
+    min: 0
+    max: 20000

@@ -1,0 +1,24 @@
+id: power-meter
+name: Měřič spotřeby
+category: meter
+expected_models:
+  - TS0121
+
+capabilities:
+  power:
+    component: sensor
+    device_class: power
+    unit: W
+    source_property: power
+    value_type: number
+    min: 0
+    max: 30000
+
+  energy:
+    component: sensor
+    device_class: energy
+    unit: kWh
+    source_property: energy
+    value_type: number
+    min: 0
+    max: 1000000

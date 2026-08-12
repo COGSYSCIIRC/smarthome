@@ -1,0 +1,21 @@
+id: video-doorbell
+name: Video zvonek
+category: binary_sensor
+# Skutečně pořízený kus: SMT Chytrý zvonek s kamerou SR2 (WiFi/Tuya). Do
+# normalizované vrstvy vstupují binární události (zazvonění, pohyb); video stream
+# je dostupný nativní Tuya/kamerovou integrací — viz karta zařízení.
+expected_models:
+  - SR2
+
+capabilities:
+  ding:
+    component: binary_sensor
+    device_class: sound
+    source_property: ding
+    value_type: boolean
+
+  motion:
+    component: binary_sensor
+    device_class: motion
+    source_property: motion
+    value_type: boolean

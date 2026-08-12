@@ -1,0 +1,13 @@
+id: recovery-after-outage
+name: Obnova po výpadku
+description: Vrátí senzor přítomnosti zpět online a obnoví bezpečný stav.
+steps:
+  - availability:
+      role: entrance_presence
+      online: true
+  - wait: 500ms
+  - set:
+      role: entrance_presence
+      values:
+        occupancy: false
+        battery: 100

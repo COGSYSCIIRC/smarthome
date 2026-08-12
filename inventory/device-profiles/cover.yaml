@@ -1,0 +1,15 @@
+id: cover
+name: Roleta
+category: cover
+expected_models:
+  - TS130F
+
+capabilities:
+  position:
+    component: cover
+    device_class: blind
+    source_property: position
+    value_type: number
+    commandable: true
+    min: 0
+    max: 100

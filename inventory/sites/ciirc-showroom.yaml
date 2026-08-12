@@ -1,0 +1,421 @@
+schema_version: 1
+id: ciirc-showroom
+name: CIIRC Smart Home Showroom
+institution: CIIRC ČVUT
+location:
+  address: Jugoslávských partyzánů 1580/3, Praha 6
+  latitude: 50.1037711
+  longitude: 14.3945119
+  timezone: Europe/Prague
+  currency: CZK
+
+areas:
+  - id: entrance
+    name: Vstup
+  - id: living
+    name: Obývací prostor
+  - id: demo
+    name: Demo zóna
+  - id: media
+    name: Media
+  - id: energy
+    name: Energetika
+
+roles:
+  - id: entrance_presence
+    display_name: Přítomnost u vstupu
+    area: entrance
+    profile: presence-sensor
+    capability: occupancy
+    extra_capabilities:
+      - battery
+    required: true
+
+  - id: entrance_illuminance
+    display_name: Osvětlení u vstupu
+    area: entrance
+    profile: presence-sensor
+    capability: illuminance
+    required: true
+
+  - id: entrance_door
+    display_name: Vstupní dveře
+    area: entrance
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: true
+
+  - id: living_temperature
+    display_name: Teplota v obývacím prostoru
+    area: living
+    profile: temperature-humidity-sensor
+    capability: temperature
+    extra_capabilities:
+      - battery
+    required: true
+
+  - id: living_humidity
+    display_name: Vlhkost v obývacím prostoru
+    area: living
+    profile: temperature-humidity-sensor
+    capability: humidity
+    required: true
+
+  - id: living_main_light
+    display_name: Hlavní světlo
+    area: living
+    profile: dimmable-light
+    capability: light
+    entity_slug: living_main
+    required: true
+
+  - id: living_ambient_light
+    display_name: Ambientní světlo
+    area: living
+    profile: color-light
+    capability: light
+    entity_slug: living_ambient
+    required: true
+
+  - id: demo_blinds
+    display_name: Demo rolety
+    area: demo
+    profile: cover
+    capability: position
+    required: true
+
+  - id: media_power
+    display_name: Napájení media
+    area: media
+    profile: smart-plug
+    capability: power_state
+    required: true
+
+  - id: energy_power
+    display_name: Okamžitý příkon
+    area: energy
+    profile: power-meter
+    capability: power
+    required: true
+
+  - id: energy_consumption
+    display_name: Spotřeba energie
+    area: energy
+    profile: power-meter
+    capability: energy
+    required: true
+
+  # --- Rozšíření: reálně pořízená zařízení VZ29 (2026-07) ---------------------
+  # Nové role odpovídají konkrétním nakoupeným kusům. Zigbee zařízení se v produkci
+  # pojí přes zigbee2mqtt, WiFi/Homematic přes MQTT most (driver mqtt); dev/staging
+  # simulují. Detaily produktů viz docs/hardware/.
+
+  - id: living_radiator_valve
+    display_name: Termostatická hlavice (obývací prostor)
+    area: living
+    profile: radiator-valve
+    capability: local_temperature
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: entrance_contact_temp
+    display_name: Kontakt a teplota u vstupu
+    area: entrance
+    profile: contact-temperature-sensor
+    capability: contact
+    extra_capabilities:
+      - temperature
+      - battery
+    required: false
+
+  - id: demo_temp_humidity
+    display_name: Teplota a vlhkost v ložnici
+    area: demo
+    profile: temperature-humidity-sensor
+    capability: temperature
+    extra_capabilities:
+      - humidity
+      - battery
+    required: false
+
+  - id: demo_illuminance
+    display_name: Osvětlení v ložnici
+    area: demo
+    profile: illuminance-sensor
+    capability: illuminance
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: living_presence_radar
+    display_name: Radar přítomnosti (obývací prostor)
+    area: living
+    profile: radar-presence-illuminance
+    capability: occupancy
+    extra_capabilities:
+      - illuminance
+    required: false
+
+  - id: entrance_presence_radar
+    display_name: Radar přítomnosti u vstupu
+    area: entrance
+    profile: radar-presence-illuminance
+    capability: occupancy
+    extra_capabilities:
+      - illuminance
+    required: false
+
+  - id: demo_fall_radar
+    display_name: Radar přítomnosti a pádu (ložnice)
+    area: demo
+    profile: radar-presence-fall
+    capability: occupancy
+    extra_capabilities:
+      - fall
+      - illuminance
+    required: false
+
+  - id: living_presence_mmwave
+    display_name: mmWave radar přítomnosti (obývací prostor)
+    area: living
+    profile: radar-presence
+    capability: occupancy
+    required: false
+
+  - id: living_co2
+    display_name: CO2 v obývacím prostoru
+    area: living
+    profile: co2-sensor
+    capability: carbon_dioxide
+    extra_capabilities:
+      - temperature
+      - humidity
+    required: false
+
+  - id: demo_co2
+    display_name: CO2 v ložnici
+    area: demo
+    profile: co2-sensor
+    capability: carbon_dioxide
+    extra_capabilities:
+      - temperature
+      - humidity
+    required: false
+
+  - id: living_air_quality
+    display_name: Kvalita vzduchu (VOC) v obývacím prostoru
+    area: living
+    profile: air-quality-voc-sensor
+    capability: voc
+    extra_capabilities:
+      - temperature
+      - humidity
+      - battery
+    required: false
+
+  - id: living_wifi_blinds
+    display_name: WiFi roleta (obývací prostor)
+    area: living
+    profile: wifi-roller-blind
+    capability: position
+    required: false
+
+  - id: living_irrigation
+    display_name: Zavlažování květin
+    area: living
+    profile: irrigation-valve
+    capability: power_state
+    required: false
+
+  - id: energy_metered_plug
+    display_name: Měřená zásuvka (Homematic IP)
+    area: energy
+    profile: metered-plug
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: entrance_doorbell
+    display_name: Video zvonek u vstupu
+    area: entrance
+    profile: video-doorbell
+    capability: ding
+    extra_capabilities:
+      - motion
+    required: false
+
+  - id: living_ceiling_light
+    display_name: Stropní světlo (obývací prostor)
+    area: living
+    profile: wifi-color-light
+    capability: light
+    entity_slug: living_ceiling
+    required: false
+
+  - id: living_bulb_light
+    display_name: Barevná žárovka (obývací prostor)
+    area: living
+    profile: wifi-color-light
+    capability: light
+    entity_slug: living_bulb
+    required: false
+
+  - id: living_wall_switch
+    display_name: Nástěnný vypínač (obývací prostor)
+    area: living
+    profile: wifi-wall-switch
+    capability: power_state
+    entity_slug: living_wall_switch
+    required: false
+
+# Fyzická dřevostavba (KVH stick-frame) — byt pro asistivní technologie postavený
+# v laboratoři CIIRC. Popisné, neměnící identitu entit: logické `areas` zůstávají
+# stabilním kontraktem, místnosti se na ně jen odkazují.
+#
+# Geometrie vychází z výkresu dispozice a konstrukce 1:50
+# (260309 ASIST BYT CIIRK). Souřadnice jsou půdorysné milimetry na modulovém rastru
+# 625 mm: x podél délky (18×625 = 11250), y napříč šířkou (9×625 = 5625), počátek
+# v levém předním rohu (osa 1 / řada A). Kótované plochy místností jsou v `area_m2`.
+floor_plan:
+  units: mm
+  footprint:
+    length_mm: 11250
+    width_mm: 5625
+    wall_height_mm: 2500
+    wall_thickness_mm: 120
+  grid:
+    module_mm: 625
+
+  # Skladba konstrukce = pořadí montáže. Každá vrstva odpovídá jednomu
+  # konstrukčnímu náčrtku (00 = holá laboratoř s nosným sloupem).
+  construction:
+    - id: podkladni_profily
+      order: 1
+      name: Podkladní profily
+      element: Prahové (podkladní) profily
+      profile: KVH 40×80
+      sketch: "01 drevostavba KVH 40x80 podkladni profily"
+      note: Prahové profily po obvodu i pod příčkami, kotvené do OSB podlahy.
+    - id: sloupky
+      order: 2
+      name: Sloupky
+      element: Svislé sloupky
+      profile: KVH 40×60
+      spacing_mm: 625
+      sketch: "02 drevostavba KVH 40x60 sloupky"
+      note: Svislé sloupky v osové rozteči 625 mm, na výšku stěny.
+    - id: fosny
+      order: 3
+      name: Fošny (rošt)
+      element: Vodorovné fošny / rošt
+      profile: Fošny 20×150
+      sketch: "03 drevostavba FOSNY 20x150 mezera pro kabelaz"
+      note: Vodorovný rošt z fošen s ponechanou mezerou pro vedení kabeláže.
+    - id: biodeska
+      order: 4
+      name: Vnitřní záklop
+      element: Vnitřní opláštění (záklop)
+      profile: BIODESKA 19 mm
+      sketch: "04 drevostavba BIODESKA 19MM vnitrni zaklopy"
+      note: Vnitřní záklopy z biodesek tl. 19 mm na sloupkový rošt.
+    - id: venec
+      order: 5
+      name: Věnec
+      element: Horní obvodový profil (věnec)
+      profile: KVH 40×80
+      sketch: "05 drevostavba KVH 40x80 venec profily"
+      note: Horní obvodový věnec spojující sloupky a roznášející zatížení stropu.
+    - id: tramy
+      order: 6
+      name: Stropní trámy
+      element: Stropní trámy
+      profile: KVH 40×160
+      spacing_mm: 625
+      sketch: "06 drevostavba KVH 40x160 tramy"
+      note: Stropní trámy v rozteči 625 mm uložené na věnec.
+
+  # Fyzické místnosti — souřadnice odvozené z VEKTOROVÝCH čar stěn ve výkresu 1:50
+  # (převod PDF→mm přes rastr os 1–19 / řad A–J). `area_m2` je kótovaná plocha.
+  # Koupelna/zádveří/kuchyň sdílejí společnou dělicí stěnu na x=2301 (bez škvíry).
+  rooms:
+    - id: zadveri
+      name: Zádveří
+      areas: [entrance]
+      area_m2: 2.5
+      polygon: [[2301, 67], [3852, 67], [3852, 1757], [2301, 1757]]
+    - id: koupelna
+      name: Koupelna
+      areas: [energy]
+      area_m2: 6.6
+      polygon: [[40, 67], [2301, 67], [2301, 3092], [40, 3092]]
+    - id: kuchyn
+      name: Kuchyň a obytný prostor
+      areas: [living, media]
+      area_m2: 22.0
+      polygon: [[40, 3092], [40, 5552], [6876, 5552], [6876, 1757], [2301, 1757], [2301, 3092]]
+    - id: loznice
+      name: Oddělená ložnice
+      areas: [demo]
+      area_m2: 14.0
+      # Severovýchodní roh je vykrojený (zaříznuté nároží budovy).
+      polygon:
+        [[6876, 1757], [10520, 1757], [10520, 5057], [10045, 5057], [10045, 5552], [6876, 5552]]
+    - id: terasa
+      name: Terasa
+      areas: []
+      area_m2: 12.0
+      outdoor: true
+      polygon: [[3852, 67], [10931, 67], [10931, 1757], [3852, 1757]]
+
+  # Otvory dle výkresu. Doors = dveře, window = okno s parapetem, pass = otevřený
+  # průchod. Obvodové stěny jsou jinak plné (okno do kuchyně je na výkrese jen otázka).
+  openings:
+    - id: entrance_door
+      kind: door
+      from: [2650, 67]
+      to: [3550, 67]
+      height_mm: 2100
+      note: Vstupní dveře do zádveří (jižní stěna).
+    - id: bathroom_door
+      kind: door
+      from: [2301, 2350]
+      to: [2301, 3050]
+      height_mm: 2100
+      note: Dveře do koupelny (východní stěna nahoře, z kuchyně).
+    - id: living_bedroom_door
+      kind: door
+      from: [6876, 2700]
+      to: [6876, 3600]
+      height_mm: 2100
+      note: Dveře mezi obývacím prostorem a ložnicí.
+    - id: zadveri_kuchyn
+      kind: pass
+      from: [2342, 1757]
+      to: [3893, 1757]
+      height_mm: 2100
+      note: Otevřený průchod ze zádveří do kuchyně.
+    - id: kitchen_terrace_window
+      kind: window
+      from: [4374, 1757]
+      to: [6251, 1757]
+      sill_mm: 900
+      height_mm: 1200
+      note: Okno z obytného prostoru na terasu (nejblíž vstupu).
+    - id: bedroom_terrace_door
+      kind: pass
+      from: [8879, 1757]
+      to: [9880, 1757]
+      height_mm: 2200
+      note: Prosklené dveře z ložnice na terasu.
+    - id: bedroom_window_east
+      kind: window
+      from: [10520, 2700]
+      to: [10520, 4100]
+      sill_mm: 900
+      height_mm: 1200
+      note: Okno na východní (pravé) stěně ložnice.

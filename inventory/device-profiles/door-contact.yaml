@@ -1,0 +1,22 @@
+id: door-contact
+name: Dveřní kontakt
+category: binary_sensor
+expected_models:
+  - TS0203
+  - SNZB-04
+
+capabilities:
+  contact:
+    component: binary_sensor
+    device_class: door
+    source_property: open
+    value_type: boolean
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

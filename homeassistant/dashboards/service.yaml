@@ -1,0 +1,114 @@
+# Dashboard: Servis (pouze pro administrátory). Pouze standardní karty.
+title: Servis
+views:
+  - title: Servis
+    path: servis
+    icon: mdi:wrench
+    cards:
+      - type: markdown
+        content: >
+          ## Servisní přehled
+          Diagnostika platformy CIIRC Smart Home Showroom.
+          Entity vznikají přes MQTT discovery publikované službou
+          **Showroom Controller**; tato konfigurace na ně odkazuje
+          pouze přes stabilní logická entity_id.
+
+      - type: entities
+        title: Stav platformy
+        entities:
+          - entity: sensor.ciirc_controller_status
+            name: Řadič
+          - entity: sensor.ciirc_mqtt_status
+            name: MQTT broker
+          - entity: sensor.ciirc_devices_online
+            name: Zařízení online
+          - entity: sensor.ciirc_release
+            name: Verze platformy
+          - entity: sensor.ciirc_last_acceptance
+            name: Poslední akceptace
+          - entity: sensor.ciirc_drift
+            name: Odchylky konfigurace (drift)
+          - entity: input_boolean.system_alarm
+            name: Systémový alarm
+
+      - type: markdown
+        content: >
+          ### Odchylky a akceptace
+          {% if states('sensor.ciirc_drift') not in ['unknown', 'unavailable'] %}
+          - Počet odchylek (drift): **{{ states('sensor.ciirc_drift') }}**
+          - Neznámá zařízení: **{{ state_attr('sensor.ciirc_drift', 'unknown') | default([]) | count }}**
+          {% else %}
+          - Data o odchylkách nejsou k dispozici.
+          {% endif %}
+          - Výsledek poslední akceptace: **{{ states('sensor.ciirc_last_acceptance') }}**
+          {% if state_attr('sensor.ciirc_last_acceptance', 'ran_at') %}
+          - Provedeno: **{{ state_attr('sensor.ciirc_last_acceptance', 'ran_at') }}**
+          {% endif %}
+
+      - type: glance
+        title: Dostupnost logických rolí
+        show_state: true
+        columns: 3
+        entities:
+          - entity: binary_sensor.ciirc_entrance_presence
+            name: Přítomnost
+          - entity: binary_sensor.ciirc_entrance_door
+            name: Dveře
+          - entity: sensor.ciirc_entrance_illuminance
+            name: Osvětlení
+          - entity: sensor.ciirc_living_temperature
+            name: Teplota
+          - entity: sensor.ciirc_living_humidity
+            name: Vlhkost
+          - entity: light.ciirc_living_main
+            name: Hlavní světlo
+          - entity: light.ciirc_living_ambient
+            name: Ambient
+          - entity: cover.ciirc_demo_blinds
+            name: Žaluzie
+          - entity: switch.ciirc_media_power
+            name: Média
+          - entity: sensor.ciirc_energy_power
+            name: Výkon
+          - entity: sensor.ciirc_energy_consumption
+            name: Spotřeba
+
+      - type: entities
+        title: Baterie zařízení
+        entities:
+          - entity: sensor.ciirc_entrance_presence_battery
+            name: Přítomnost
+          - entity: sensor.ciirc_entrance_door_battery
+            name: Dveře
+          - entity: sensor.ciirc_living_temperature_battery
+            name: Teploměr
+
+      - type: entities
+        title: Prahy a časovače
+        entities:
+          - entity: input_number.low_battery_threshold
+            name: Práh nízké baterie
+          - entity: input_number.device_offline_timeout
+            name: Časový limit nedostupnosti
+          - entity: input_number.presence_light_off_delay
+            name: Zpoždění zhasnutí
+
+      - type: entities
+        title: Měřiče spotřeby
+        entities:
+          - entity: sensor.ciirc_energy_daily
+            name: Denní spotřeba
+          - entity: sensor.ciirc_energy_monthly
+            name: Měsíční spotřeba
+
+      - type: markdown
+        content: >
+          ### Informace o ovladači
+          Fyzická zařízení (Zigbee) zprostředkovává služba
+          **Showroom Controller**, která překládá interní zprávy na
+          kanonická MQTT témata `ciirc/showroom/v1/ciirc-showroom/...`
+          a publikuje HA discovery. HA discovery ze Zigbee2MQTT je
+          záměrně vypnuto, aby existoval jediný zdroj pravdy.
+
+          - [Dokumentace platformy](/docs/)
+          - [CIIRC API](/showroom-api/docs)

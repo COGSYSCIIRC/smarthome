@@ -1,0 +1,164 @@
+# Production environment.
+#
+# SAFETY GATE: `commissioned` is false and every binding below uses the explicit
+# placeholder IEEE address 0x0000000000000000. The production deployment gate
+# (scripts/validate.sh + controller productionSafetyGate) REFUSES to deploy while:
+#   * commissioned != true, or
+#   * any required physical role still uses a placeholder / simulator binding.
+#
+# During real commissioning, replace each ieee_address with the value reported by
+# `make commission ROLE=<role>` and set commissioned: true. Do NOT invent IEEE
+# addresses — they are an external deployment input, validated fail-fast.
+environment: production
+site: ciirc-showroom
+commissioned: false
+
+bindings:
+  entrance_presence:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_presence
+    expected_model: TS0202
+  entrance_illuminance:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_illuminance
+    expected_model: TS0202
+  entrance_door:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_door
+    expected_model: TS0203
+  living_temperature:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_temperature
+    expected_model: TS0201
+  living_humidity:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_humidity
+    expected_model: TS0201
+  living_main_light:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_main_light
+    expected_model: TS0501B
+  living_ambient_light:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_ambient_light
+    expected_model: TS0505B
+  demo_blinds:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_demo_blinds
+    expected_model: TS130F
+  media_power:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_media_power
+    expected_model: TS011F
+  energy_power:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_power
+    expected_model: TS0121
+  energy_consumption:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_consumption
+    expected_model: TS0121
+
+  # --- Rozšíření: reálně pořízená zařízení VZ29 ------------------------------
+  # Zigbee zařízení: driver zigbee2mqtt (ieee_address doplní commissioning).
+  # WiFi/Homematic zařízení: driver mqtt (topicy doplní most při zapojení).
+  living_radiator_valve:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_radiator_valve
+    expected_model: TV500
+  entrance_contact_temp:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_contact_temp
+    expected_model: GP-AEOMPSEU
+  demo_temp_humidity:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_demo_temp_humidity
+    expected_model: TSL-SEN-TAHLCD
+  demo_illuminance:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_demo_illuminance
+    expected_model: GZCGQ01LM
+  living_presence_radar:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_presence_radar
+    expected_model: TS0225
+  entrance_presence_radar:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_presence_radar
+    expected_model: ES1
+  demo_fall_radar:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_demo_fall_radar
+    expected_model: TS0601
+  living_presence_mmwave:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_presence_mmwave
+    expected_model: RTCZCGQ11LM
+  living_co2:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_co2
+    expected_model: TS0601
+  demo_co2:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_demo_co2
+    expected_model: TPZRCO2HT-Z3
+  living_air_quality:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_air_quality
+    expected_model: AQSZB-110
+  living_wifi_blinds:
+    driver: mqtt
+    state_topic: ciirc/living_wifi_blinds/state
+    command_topic: ciirc/living_wifi_blinds/set
+    availability_topic: ciirc/living_wifi_blinds/availability
+  living_irrigation:
+    driver: mqtt
+    state_topic: ciirc/living_irrigation/state
+    command_topic: ciirc/living_irrigation/set
+    availability_topic: ciirc/living_irrigation/availability
+  energy_metered_plug:
+    driver: mqtt
+    state_topic: ciirc/energy_metered_plug/state
+    command_topic: ciirc/energy_metered_plug/set
+    availability_topic: ciirc/energy_metered_plug/availability
+  entrance_doorbell:
+    driver: mqtt
+    state_topic: ciirc/entrance_doorbell/state
+    availability_topic: ciirc/entrance_doorbell/availability
+  living_ceiling_light:
+    driver: mqtt
+    state_topic: ciirc/living_ceiling_light/state
+    command_topic: ciirc/living_ceiling_light/set
+    availability_topic: ciirc/living_ceiling_light/availability
+  living_bulb_light:
+    driver: mqtt
+    state_topic: ciirc/living_bulb_light/state
+    command_topic: ciirc/living_bulb_light/set
+    availability_topic: ciirc/living_bulb_light/availability
+  living_wall_switch:
+    driver: mqtt
+    state_topic: ciirc/living_wall_switch/state
+    command_topic: ciirc/living_wall_switch/set
+    availability_topic: ciirc/living_wall_switch/availability

@@ -1,0 +1,18 @@
+id: irrigation-valve
+name: Zavlažovací ovladač
+category: switch
+# Skutečně pořízený kus: WiFi automatické zavlažovací zařízení (AliExpress,
+# 12 kapkových hlavic, dobíjecí Li baterie). Spíná čerpadlo zavlažování.
+expected_models:
+  - AUTO-WATER-12
+
+capabilities:
+  power_state:
+    component: switch
+    device_class: switch
+    source_property: state
+    value_type: enum
+    values:
+      - "ON"
+      - "OFF"
+    commandable: true

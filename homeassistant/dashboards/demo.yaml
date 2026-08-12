@@ -1,0 +1,81 @@
+# Dashboard: Demo (ovládání pro prezentace). Pouze standardní karty.
+title: Demo
+views:
+  - title: Demo
+    path: demo
+    icon: mdi:presentation-play
+    cards:
+      - type: markdown
+        content: >
+          ## Demo režimy
+          Rychlé přepínání provozních scénářů showroomu.
+
+      - type: horizontal-stack
+        cards:
+          - type: button
+            name: Demo režim
+            icon: mdi:presentation-play
+            tap_action:
+              action: perform-action
+              perform_action: script.showroom_demo
+          - type: button
+            name: Otevřít
+            icon: mdi:door-open
+            tap_action:
+              action: perform-action
+              perform_action: script.showroom_open
+
+      - type: horizontal-stack
+        cards:
+          - type: button
+            name: Zavřít
+            icon: mdi:door-closed
+            tap_action:
+              action: perform-action
+              perform_action: script.showroom_closing
+          - type: button
+            name: Nouzový režim
+            icon: mdi:alarm-light
+            tap_action:
+              action: perform-action
+              perform_action: script.showroom_emergency
+
+      - type: entities
+        title: Aktuální režim
+        entities:
+          - entity: input_select.showroom_mode
+            name: Režim showroomu
+
+      - type: light
+        entity: light.ciirc_living_main
+        name: Hlavní světlo
+
+      - type: light
+        entity: light.ciirc_living_ambient
+        name: Ambientní světlo
+
+      - type: entities
+        title: Žaluzie
+        entities:
+          - entity: cover.ciirc_demo_blinds
+            name: Žaluzie
+
+      - type: entities
+        title: Média
+        entities:
+          - entity: switch.ciirc_media_power
+            name: Napájení médií
+
+      - type: markdown
+        content: >
+          ### Reset simulace
+          Tlačítko níže vrací demo do výchozího zavřeného stavu
+          (režim „closed"). Kompletní reset scénářů zajišťuje
+          Showroom Controller mimo Home Assistant.
+
+      - type: button
+        name: Reset simulace
+        icon: mdi:backup-restore
+        tap_action:
+          action: perform-action
+          perform_action: script.showroom_closing

@@ -1,0 +1,17 @@
+{
+  "platform_version": "1.0.0",
+  "git_commit": "unknown",
+  "build_date": "2026-07-16",
+  "components": {
+    "home_assistant": "2026.7.2",
+    "zigbee2mqtt": "2.12.1",
+    "mosquitto": "2.1.2-alpine",
+    "caddy": "2.11.1-alpine",
+    "node": "24.16.0-alpine",
+    "vitepress": "1.6.4"
+  },
+  "schema": {
+    "inventory_schema_version": 1,
+    "device_profile_schema_version": 1
+  }
+}

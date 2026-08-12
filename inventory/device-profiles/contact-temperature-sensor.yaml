@@ -1,0 +1,32 @@
+id: contact-temperature-sensor
+name: Kontaktní senzor s teplotou
+category: binary_sensor
+# Skutečně pořízený kus: Aeotec Multipurpose Sensor (GP-AEOMPSEU, Zigbee) —
+# kombinovaný magnetický kontakt dveří/oken + měření teploty.
+expected_models:
+  - GP-AEOMPSEU
+
+capabilities:
+  contact:
+    component: binary_sensor
+    device_class: door
+    source_property: contact
+    value_type: boolean
+
+  temperature:
+    component: sensor
+    device_class: temperature
+    unit: "°C"
+    source_property: temperature
+    value_type: number
+    min: -40
+    max: 80
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

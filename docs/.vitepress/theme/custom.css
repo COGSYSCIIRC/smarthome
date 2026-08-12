@@ -1,0 +1,97 @@
+/*
+ * CIIRC Smart Home Showroom — lehké přizpůsobení výchozího VitePress tématu.
+ * Žádné externí ani chráněné assety; pouze CSS proměnné a několik pomocných tříd.
+ */
+
+:root {
+  --vp-c-brand-1: #0b6e99;
+  --vp-c-brand-2: #0a5d80;
+  --vp-c-brand-3: #0e86b8;
+  --vp-c-brand-soft: rgba(11, 110, 153, 0.14);
+
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vp-home-hero-image-background-image: linear-gradient(
+    135deg,
+    rgba(11, 110, 153, 0.4),
+    rgba(14, 134, 184, 0.25)
+  );
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  --vp-c-brand-1: #4db8de;
+  --vp-c-brand-2: #38a7d0;
+  --vp-c-brand-3: #2a94bd;
+  --vp-c-brand-soft: rgba(77, 184, 222, 0.16);
+}
+
+/* Stavové odznaky pro runtime komponenty (SystemStatus, DriftStatus, …). */
+.ciirc-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+
+.ciirc-badge--ok {
+  color: var(--vp-c-green-1);
+  background: var(--vp-c-green-soft);
+}
+
+.ciirc-badge--warn {
+  color: var(--vp-c-yellow-1);
+  background: var(--vp-c-yellow-soft);
+}
+
+.ciirc-badge--error,
+.ciirc-badge--offline {
+  color: var(--vp-c-red-1);
+  background: var(--vp-c-red-soft);
+}
+
+.ciirc-panel {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  background: var(--vp-c-bg-soft);
+}
+
+.ciirc-panel__title {
+  font-weight: 600;
+  margin: 0 0 8px;
+  font-size: 0.95em;
+}
+
+.ciirc-muted {
+  color: var(--vp-c-text-2);
+  font-size: 0.9em;
+}
+
+/* Kompaktnější tabulky parametrů zařízení. */
+.ciirc-table table {
+  display: table;
+  width: 100%;
+}
+
+.ciirc-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ciirc-checklist li {
+  padding: 4px 0 4px 28px;
+  position: relative;
+}
+
+.ciirc-checklist li::before {
+  content: '☐';
+  position: absolute;
+  left: 0;
+  color: var(--vp-c-brand-1);
+  font-size: 1.1em;
+  line-height: 1.4;
+}

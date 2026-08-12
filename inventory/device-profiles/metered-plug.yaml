@@ -1,0 +1,37 @@
+id: metered-plug
+name: Chytrá zásuvka s měřením
+category: switch
+# Skutečně pořízený kus: Homematic IP Spínaná zásuvka s měřením spotřeby
+# HmIP-PSM-PE. Homematic IP zařízení; do platformy vstupuje přes MQTT most
+# (driver mqtt), v dev/staging přes simulátor.
+expected_models:
+  - HmIP-PSM-PE
+
+capabilities:
+  power_state:
+    component: switch
+    device_class: outlet
+    source_property: state
+    value_type: enum
+    values:
+      - "ON"
+      - "OFF"
+    commandable: true
+
+  power:
+    component: sensor
+    device_class: power
+    unit: W
+    source_property: power
+    value_type: number
+    min: 0
+    max: 3680
+
+  energy:
+    component: sensor
+    device_class: energy
+    unit: kWh
+    source_property: energy
+    value_type: number
+    min: 0
+    max: 1000000

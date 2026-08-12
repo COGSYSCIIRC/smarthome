@@ -1,0 +1,47 @@
+---
+# common — base packages, service user and directories.
+
+- name: Install base packages
+  ansible.builtin.package:
+    name: "{{ ciirc_common_packages }}"
+    state: present
+
+- name: Ensure the ciirc system group exists
+  ansible.builtin.group:
+    name: "{{ ciirc_group }}"
+    system: true
+    state: present
+
+- name: Ensure the ciirc system user exists
+  ansible.builtin.user:
+    name: "{{ ciirc_user }}"
+    group: "{{ ciirc_group }}"
+    system: true
+    create_home: false
+    shell: /usr/sbin/nologin
+    state: present
+
+- name: Create the install directory (repo checkout / release)
+  ansible.builtin.file:
+    path: "{{ ciirc_install_dir }}"
+    state: directory
+    owner: "{{ ciirc_user }}"
+    group: "{{ ciirc_group }}"
+    mode: "0755"
+
+- name: Create the runtime directory (state, secrets, broker & zigbee data)
+  ansible.builtin.file:
+    path: "{{ ciirc_runtime_dir }}"
+    state: directory
+    owner: "{{ ciirc_user }}"
+    group: "{{ ciirc_group }}"
+    # 0750: runtime holds secrets — not world-readable.
+    mode: "0750"
+
+- name: Create the runtime secrets subdirectory
+  ansible.builtin.file:
+    path: "{{ ciirc_runtime_dir }}/secrets"
+    state: directory
+    owner: "{{ ciirc_user }}"
+    group: "{{ ciirc_group }}"
+    mode: "0700"

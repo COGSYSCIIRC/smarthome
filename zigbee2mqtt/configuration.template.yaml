@@ -1,0 +1,54 @@
+# Zigbee2MQTT 2.12.1 configuration TEMPLATE.
+# scripts/bootstrap.sh renders this into runtime/zigbee2mqtt/configuration.yaml,
+# substituting the __PLACEHOLDER__ tokens with values generated into runtime
+# secrets (never committed). The rendered runtime file stays writable.
+
+# IMPORTANT: Home Assistant discovery is DISABLED here on purpose. The Showroom
+# Controller is the single owner of HA MQTT discovery so that logical entities
+# stay stable across driver changes (simulator <-> real device).
+homeassistant:
+  enabled: false
+
+permit_join: false
+
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+  user: zigbee2mqtt
+  password: __MQTT_PASSWORD__
+  version: 5
+
+serial:
+  # Provided via ZIGBEE_ADAPTER_PATH. Use a stable /dev/serial/by-id/... path.
+  # Never default to /dev/ttyUSB0 in production.
+  port: __ADAPTER_PATH__
+  adapter: ember
+
+advanced:
+  # Cryptographically generated at bootstrap, stored only in runtime secrets.
+  network_key: __NETWORK_KEY__
+  pan_id: __PAN_ID__
+  ext_pan_id: __EXT_PAN_ID__
+  channel: 15
+  log_level: info
+  log_output:
+    - console
+  last_seen: ISO_8601
+  legacy_api: false
+  legacy_availability_payload: false
+
+availability:
+  active:
+    timeout: 10
+  passive:
+    timeout: 1500
+
+# Frontend is available locally and on staging. In production it is NOT exposed
+# publicly (compose.production.yaml keeps it off the public interface); real
+# provisioning happens through the controller and scripts.
+frontend:
+  enabled: true
+  port: 8099
+
+devices: {}
+groups: {}

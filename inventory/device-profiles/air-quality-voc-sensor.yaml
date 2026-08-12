@@ -1,0 +1,44 @@
+id: air-quality-voc-sensor
+name: Senzor kvality vzduchu (VOC)
+category: sensor
+# Skutečně pořízený kus: frient Air Quality Sensor AQSZB-110 (Zigbee 3.0) —
+# měří těkavé organické látky (VOC), teplotu, vlhkost a stav baterie.
+expected_models:
+  - AQSZB-110
+
+capabilities:
+  voc:
+    component: sensor
+    device_class: volatile_organic_compounds_parts
+    unit: ppb
+    source_property: voc_index
+    value_type: number
+    min: 0
+    max: 60000
+
+  temperature:
+    component: sensor
+    device_class: temperature
+    unit: "°C"
+    source_property: temperature
+    value_type: number
+    min: 0
+    max: 50
+
+  humidity:
+    component: sensor
+    device_class: humidity
+    unit: "%"
+    source_property: humidity
+    value_type: number
+    min: 0
+    max: 100
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

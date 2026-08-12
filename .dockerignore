@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.git
+**/coverage
+runtime
+docs/.vitepress/cache
+docs/.vitepress/dist
+**/*.tsbuildinfo
+**/.env
+**/.env.local
+*.md
+!README.md

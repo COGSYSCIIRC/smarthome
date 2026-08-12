@@ -1,0 +1,25 @@
+{
+  "name": "@ciirc/device-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js",
+    "dev": "tsx watch src/main.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ciirc/contracts": "1.0.0",
+    "fastify": "5.2.1",
+    "mqtt": "5.10.3",
+    "pino": "9.6.0",
+    "yaml": "2.7.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "pino-pretty": "13.0.0"
+  }
+}

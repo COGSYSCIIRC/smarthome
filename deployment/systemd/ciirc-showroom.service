@@ -1,0 +1,24 @@
+[Unit]
+Description=CIIRC Smart Home Showroom Platform (Docker Compose stack)
+Documentation=https://ciirc.cvut.cz
+# The stack runs on Docker; make sure the engine is up first.
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ciirc-smarthome-showroom
+EnvironmentFile=-/opt/ciirc-smarthome-showroom/.env
+
+# Bring the stack up in the foreground so systemd tracks it as the main process.
+ExecStartPre=/usr/bin/docker compose -f compose.production.yaml pull --quiet
+ExecStart=/usr/bin/docker compose -f compose.production.yaml up --remove-orphans
+ExecStop=/usr/bin/docker compose -f compose.production.yaml down
+
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

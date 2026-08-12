@@ -1,0 +1,13 @@
+---
+# Defaults for the `common` role.
+ciirc_user: ciirc
+ciirc_group: ciirc
+ciirc_install_dir: /opt/ciirc-smarthome-showroom
+ciirc_runtime_dir: /var/lib/ciirc-smarthome-showroom
+
+# Base packages needed regardless of distribution.
+ciirc_common_packages:
+  - ca-certificates
+  - curl
+  - tar
+  - gzip

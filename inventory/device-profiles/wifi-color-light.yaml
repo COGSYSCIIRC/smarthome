@@ -1,0 +1,18 @@
+id: wifi-color-light
+name: WiFi barevné světlo
+category: light
+# Skutečně pořízené kusy: WOOX 5085-Diamond Smart WiFi E27 LED (R5085-DIAMOND)
+# a Yeelight Arwen Ceiling Light 450 S. WiFi zařízení (Tuya / Yeelight); do
+# platformy vstupují přes MQTT most (driver mqtt), v dev/staging přes simulátor.
+expected_models:
+  - R5085-DIAMOND
+  - YLXD013
+
+capabilities:
+  light:
+    component: light
+    source_property: state
+    value_type: string
+    commandable: true
+    brightness: true
+    color: true

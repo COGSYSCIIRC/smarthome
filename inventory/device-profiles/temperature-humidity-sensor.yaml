@@ -1,0 +1,34 @@
+id: temperature-humidity-sensor
+name: Senzor teploty a vlhkosti
+category: sensor
+expected_models:
+  - TS0201
+  - SNZB-02
+
+capabilities:
+  temperature:
+    component: sensor
+    device_class: temperature
+    unit: "°C"
+    source_property: temperature
+    value_type: number
+    min: -40
+    max: 80
+
+  humidity:
+    component: sensor
+    device_class: humidity
+    unit: "%"
+    source_property: humidity
+    value_type: number
+    min: 0
+    max: 100
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

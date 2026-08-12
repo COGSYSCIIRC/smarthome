@@ -1,0 +1,59 @@
+# Balíček: řízení demonstračních žaluzií.
+
+script:
+  set_demo_blinds:
+    alias: Nastavit polohu žaluzií
+    icon: mdi:blinds
+    fields:
+      position:
+        name: Poloha
+        description: Cílová poloha žaluzií v procentech (0 = zavřeno, 100 = otevřeno).
+        example: 50
+        selector:
+          number:
+            min: 0
+            max: 100
+            step: 5
+            unit_of_measurement: "%"
+    sequence:
+      - action: cover.set_cover_position
+        target:
+          entity_id: cover.ciirc_demo_blinds
+        data:
+          position: "{{ position | int(50) }}"
+
+automation:
+  - id: blinds_follow_mode
+    alias: Žaluzie – reakce na režim
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_select.showroom_mode
+    conditions:
+      # Nereagovat na přechody z neplatných stavů po restartu.
+      - condition: template
+        value_template: >
+          {{ trigger.from_state is not none
+             and trigger.from_state.state not in ['unknown', 'unavailable'] }}
+    actions:
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: input_select.showroom_mode
+                state: closed
+            sequence:
+              - action: cover.set_cover_position
+                target:
+                  entity_id: cover.ciirc_demo_blinds
+                data:
+                  position: 0
+          - conditions:
+              - condition: state
+                entity_id: input_select.showroom_mode
+                state: emergency
+            sequence:
+              - action: cover.set_cover_position
+                target:
+                  entity_id: cover.ciirc_demo_blinds
+                data:
+                  position: 100

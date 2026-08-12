@@ -1,0 +1,48 @@
+{
+  "name": "ciirc-smarthome-showroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CIIRC Smart Home Showroom Platform — monorepo (controller, simulator, HA bootstrap, contracts, docs).",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "apps/device-simulator",
+    "apps/showroom-controller",
+    "apps/ha-bootstrap",
+    "docs"
+  ],
+  "scripts": {
+    "build": "npm run build -w @ciirc/contracts && npm run build -w @ciirc/device-simulator -w @ciirc/showroom-controller -w @ciirc/ha-bootstrap",
+    "typecheck": "npm run build -w @ciirc/contracts && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:integration": "vitest run -c vitest.integration.config.ts",
+    "test:e2e": "vitest run -c vitest.e2e.config.ts",
+    "test:watch": "vitest",
+    "inventory:validate": "node --import tsx apps/showroom-controller/src/tools/validate-inventory.ts",
+    "floorplan:generate": "node --import tsx scripts/generate-floorplan.ts",
+    "docs:build": "npm run docs:build --workspace docs",
+    "docs:dev": "npm run docs:dev --workspace docs",
+    "docs:wiki": "node --import tsx scripts/wiki-sync.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.18.0",
+    "@types/node": "24.0.10",
+    "@vitest/coverage-v8": "3.0.5",
+    "aedes": "0.51.3",
+    "eslint": "9.18.0",
+    "prettier": "3.4.2",
+    "tsx": "4.19.2",
+    "typescript": "5.7.3",
+    "typescript-eslint": "8.20.0",
+    "vitest": "3.0.5"
+  }
+}

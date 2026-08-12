@@ -1,0 +1,14 @@
+id: dimmable-light
+name: Stmívatelné světlo
+category: light
+expected_models:
+  - TS0501B
+
+capabilities:
+  light:
+    component: light
+    source_property: state
+    value_type: string
+    commandable: true
+    brightness: true
+    color: false

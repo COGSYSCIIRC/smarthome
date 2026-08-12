@@ -1,0 +1,50 @@
+---
+# firewall — open ONLY the Caddy HTTP port, without disabling the existing
+# firewall. Detects which firewall is active (ufw on Debian, firewalld on RHEL)
+# and adds an idempotent rule.
+
+- name: Detect ufw (Debian family)
+  ansible.builtin.command: which ufw
+  register: ufw_bin
+  changed_when: false
+  failed_when: false
+  when: ansible_os_family == 'Debian'
+
+- name: Detect firewalld (RedHat family)
+  ansible.builtin.command: which firewall-cmd
+  register: firewalld_bin
+  changed_when: false
+  failed_when: false
+  when: ansible_os_family == 'RedHat'
+
+# --- ufw (Debian/Ubuntu) -----------------------------------------------------
+- name: Allow Caddy HTTP port through ufw
+  community.general.ufw:
+    rule: allow
+    port: "{{ ciirc_http_port }}"
+    proto: tcp
+  when:
+    - ansible_os_family == 'Debian'
+    - ufw_bin is defined
+    - ufw_bin.rc == 0
+
+# --- firewalld (Fedora/RHEL) -------------------------------------------------
+- name: Allow Caddy HTTP port through firewalld
+  ansible.posix.firewalld:
+    port: "{{ ciirc_http_port }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  when:
+    - ansible_os_family == 'RedHat'
+    - firewalld_bin is defined
+    - firewalld_bin.rc == 0
+
+- name: Report when no supported firewall is active
+  ansible.builtin.debug:
+    msg: >-
+      No active ufw/firewalld detected — skipping firewall rule. Ensure port
+      {{ ciirc_http_port }}/tcp is reachable by whatever firewall you operate.
+  when: >-
+    (ansible_os_family == 'Debian' and (ufw_bin is not defined or ufw_bin.rc != 0)) or
+    (ansible_os_family == 'RedHat' and (firewalld_bin is not defined or firewalld_bin.rc != 0))

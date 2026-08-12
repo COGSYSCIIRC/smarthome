@@ -1,0 +1,67 @@
+# Staging: simulated by default. Individual roles may be switched to a real
+# device (zigbee2mqtt) while validating hardware before production.
+environment: staging
+site: ciirc-showroom
+commissioned: false
+
+bindings:
+  entrance_presence:
+    driver: simulator
+  entrance_illuminance:
+    driver: simulator
+  entrance_door:
+    driver: simulator
+  living_temperature:
+    driver: simulator
+  living_humidity:
+    driver: simulator
+  living_main_light:
+    driver: simulator
+  living_ambient_light:
+    driver: simulator
+  demo_blinds:
+    driver: simulator
+  media_power:
+    driver: simulator
+  energy_power:
+    driver: simulator
+  energy_consumption:
+    driver: simulator
+  # Rozšíření: reálně pořízená zařízení VZ29 (simulováno; jednotlivě lze přepnout
+  # na zigbee2mqtt/mqtt při ověřování hardwaru)
+  living_radiator_valve:
+    driver: simulator
+  entrance_contact_temp:
+    driver: simulator
+  demo_temp_humidity:
+    driver: simulator
+  demo_illuminance:
+    driver: simulator
+  living_presence_radar:
+    driver: simulator
+  entrance_presence_radar:
+    driver: simulator
+  demo_fall_radar:
+    driver: simulator
+  living_presence_mmwave:
+    driver: simulator
+  living_co2:
+    driver: simulator
+  demo_co2:
+    driver: simulator
+  living_air_quality:
+    driver: simulator
+  living_wifi_blinds:
+    driver: simulator
+  living_irrigation:
+    driver: simulator
+  energy_metered_plug:
+    driver: simulator
+  entrance_doorbell:
+    driver: simulator
+  living_ceiling_light:
+    driver: simulator
+  living_bulb_light:
+    driver: simulator
+  living_wall_switch:
+    driver: simulator

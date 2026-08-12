@@ -1,0 +1,18 @@
+id: wifi-roller-blind
+name: WiFi pohon rolety
+category: cover
+# Skutečně pořízený kus: Tuya/LYAiLOT WiFi motorový pohon žaluzií a závěsů
+# (obj. D1209050). WiFi/Tuya zařízení; do platformy vstupuje přes MQTT most
+# (driver mqtt), v dev/staging přes simulátor.
+expected_models:
+  - D1209050
+
+capabilities:
+  position:
+    component: cover
+    device_class: blind
+    source_property: position
+    value_type: number
+    commandable: true
+    min: 0
+    max: 100

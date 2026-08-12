@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build output
+dist/
+*.tsbuildinfo
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Runtime data & secrets (never committed)
+runtime/*
+!runtime/.gitkeep
+.env
+*.env.local
+secrets.yaml
+*.secret
+
+# Coverage / test output
+coverage/
+.vitest/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Zigbee / MQTT runtime
+mosquitto/config/passwd
+mosquitto/config/acl
+zigbee2mqtt/data/
+
+# Generated GitHub wiki mirror (npm run docs:wiki)
+.wiki-build/

@@ -1,0 +1,67 @@
+---
+# app — unpack the release, install the systemd unit, start the stack and verify.
+
+- name: Unpack the release artifact into the install directory
+  ansible.builtin.unarchive:
+    src: "{{ ciirc_release_artifact }}"
+    dest: "{{ ciirc_install_dir }}"
+    owner: "{{ ciirc_user }}"
+    group: "{{ ciirc_group }}"
+    # It's a local artifact copied to the remote host.
+    remote_src: false
+
+- name: Render the environment file consumed by compose
+  ansible.builtin.copy:
+    dest: "{{ ciirc_install_dir }}/.env"
+    owner: "{{ ciirc_user }}"
+    group: "{{ ciirc_group }}"
+    mode: "0640"
+    content: |
+      # Managed by Ansible — do not edit by hand.
+      REGISTRY_IMAGE={{ ciirc_registry_image }}
+      IMAGE_TAG={{ ciirc_image_tag }}
+      RUNTIME_DIR={{ ciirc_runtime_dir }}
+      HTTP_PORT={{ ciirc_http_port }}
+
+- name: Install the systemd unit
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../systemd/ciirc-showroom.service"
+    dest: /etc/systemd/system/ciirc-showroom.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload systemd
+
+- name: Reload systemd now (so the unit is available for this run)
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Pull the pinned container images
+  ansible.builtin.command:
+    cmd: docker compose -f {{ ciirc_compose_file }} pull
+    chdir: "{{ ciirc_install_dir }}"
+  register: compose_pull
+  changed_when: "'Pulled' in compose_pull.stderr or 'Downloaded' in compose_pull.stderr"
+
+- name: Enable and start the stack via systemd
+  ansible.builtin.systemd:
+    name: ciirc-showroom.service
+    enabled: true
+    state: started
+
+- name: Wait for the reverse proxy to report healthy
+  ansible.builtin.uri:
+    url: "http://localhost:{{ ciirc_http_port }}{{ ciirc_health_path }}"
+    status_code: 200
+  register: health
+  retries: 30
+  delay: 5
+  until: health.status == 200
+
+- name: Run acceptance checks
+  ansible.builtin.command:
+    cmd: scripts/acceptance.sh --host localhost --port {{ ciirc_http_port }}
+    chdir: "{{ ciirc_install_dir }}"
+  register: acceptance
+  changed_when: false
+  when: ciirc_run_acceptance | bool

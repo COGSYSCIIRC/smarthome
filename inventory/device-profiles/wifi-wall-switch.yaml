@@ -1,0 +1,19 @@
+id: wifi-wall-switch
+name: WiFi nástěnný vypínač
+category: switch
+# Skutečně pořízený kus: Meross Smart Wi-Fi Wall Switch MSS510 (1-way). WiFi
+# zařízení; do platformy vstupuje přes MQTT most (driver mqtt), v dev/staging
+# přes simulátor.
+expected_models:
+  - MSS510
+
+capabilities:
+  power_state:
+    component: switch
+    device_class: switch
+    source_property: state
+    value_type: enum
+    values:
+      - "ON"
+      - "OFF"
+    commandable: true

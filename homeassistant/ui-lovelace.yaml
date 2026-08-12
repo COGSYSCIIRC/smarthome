@@ -1,0 +1,3 @@
+# Výchozí dashboard "Přehled" v režimu lovelace: mode: yaml.
+# Obsah je sdílen s dashboards/overview.yaml, aby existoval jediný zdroj.
+!include dashboards/overview.yaml

@@ -1,0 +1,9 @@
+title: CIIRC API
+views:
+  - title: CIIRC API
+    path: api
+    panel: true
+    cards:
+      - type: iframe
+        url: /showroom-api/api/v1/docs
+        aspect_ratio: 100%

@@ -1,0 +1,26 @@
+id: showroom-closing
+name: Zavření showroomu
+description: Vypnutí světel a media, zatažení rolet.
+steps:
+  - set:
+      role: living_main_light
+      values:
+        state: "OFF"
+        brightness: 0
+  - set:
+      role: living_ambient_light
+      values:
+        state: "OFF"
+        brightness: 0
+  - set:
+      role: media_power
+      values:
+        state: "OFF"
+  - set:
+      role: energy_power
+      values:
+        power: 0
+  - set:
+      role: demo_blinds
+      values:
+        position: 0

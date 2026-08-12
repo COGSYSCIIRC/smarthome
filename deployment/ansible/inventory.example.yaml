@@ -1,0 +1,42 @@
+# Example Ansible inventory for the CIIRC Smart Home Showroom Platform.
+#
+# Copy to inventory.yaml and edit for your environment:
+#     cp inventory.example.yaml inventory.yaml
+#
+# NEVER put real secrets here. Secrets (MQTT passwords, bearer tokens, TLS keys)
+# belong in the runtime/secrets directory on the target host (mode 0600) or in an
+# Ansible Vault file — not in a plaintext inventory. The host below uses a
+# documentation-only TEST-NET address (RFC 5737, 203.0.113.0/24); replace it.
+all:
+  children:
+    showroom:
+      hosts:
+        showroom-prod-1:
+          # Example only — RFC 5737 TEST-NET-3 address. Replace with the real host.
+          ansible_host: 203.0.113.10
+          ansible_user: deploy
+          # Path to the SSH private key on the *control* machine (not committed).
+          ansible_ssh_private_key_file: ~/.ssh/ciirc_showroom_deploy
+      vars:
+        # Which environment/compose file the app role deploys.
+        ciirc_environment: production
+        ciirc_compose_file: compose.production.yaml
+
+        # Install / runtime locations (see ARCHITECTURE.md > Directory layout).
+        ciirc_install_dir: /opt/ciirc-smarthome-showroom
+        ciirc_runtime_dir: /var/lib/ciirc-smarthome-showroom
+        ciirc_user: ciirc
+
+        # Release artifact produced by the CI `package` stage. Point this at the
+        # tarball you want to roll out (or override with -e on the command line).
+        ciirc_release_artifact: ../../dist/ciirc-showroom-latest.tar.gz
+
+        # Container registry the compose file pulls images from.
+        ciirc_registry_image: registry.example.com/ciirc/smarthome-showroom
+        ciirc_image_tag: "1.0.0"
+
+        # Only the reverse-proxy port is exposed. See the firewall role.
+        ciirc_http_port: 8080
+
+        # Run acceptance checks after the stack becomes healthy.
+        ciirc_run_acceptance: true

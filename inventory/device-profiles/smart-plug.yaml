@@ -1,0 +1,16 @@
+id: smart-plug
+name: Chytrá zásuvka
+category: switch
+expected_models:
+  - TS011F
+
+capabilities:
+  power_state:
+    component: switch
+    device_class: outlet
+    source_property: state
+    value_type: enum
+    values:
+      - "ON"
+      - "OFF"
+    commandable: true

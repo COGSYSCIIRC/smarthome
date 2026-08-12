@@ -1,0 +1,41 @@
+# CIIRC Smart Home Showroom — unified reverse proxy.
+# Local default: http://localhost:8080/. Production sets CADDY_SITE_ADDRESS
+# (e.g. a hostname for automatic TLS, or :80 for explicit internal HTTP).
+{
+	admin off
+	# When no production hostname is set we serve plain HTTP on :8080.
+}
+
+{$CADDY_SITE_ADDRESS::8080} {
+	encode gzip zstd
+
+	# Security headers. frame-ancestors 'self' keeps the docs embeddable in the
+	# Home Assistant sidebar iframe (same origin) while blocking cross-site framing.
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "frame-ancestors 'self'"
+		-Server
+	}
+
+	# Controller status/control API under a stable prefix.
+	# /showroom-api/api/v1/... -> controller /api/v1/...
+	handle_path /showroom-api/* {
+		reverse_proxy showroom-controller:3000
+	}
+	# Convenience redirect to the Swagger UI.
+	redir /showroom-api /showroom-api/api/v1/docs 308
+
+	# VitePress documentation (built static site), same origin as Home Assistant.
+	handle_path /docs/* {
+		root * /srv/docs
+		file_server
+		try_files {path} {path}/ /index.html
+	}
+	redir /docs /docs/ 308
+
+	# Everything else -> Home Assistant (WebSocket upgrade handled automatically).
+	handle {
+		reverse_proxy homeassistant:8123
+	}
+}

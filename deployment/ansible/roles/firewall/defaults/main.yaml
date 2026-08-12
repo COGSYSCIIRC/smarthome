@@ -1,0 +1,9 @@
+---
+# Defaults for the `firewall` role.
+#
+# We open ONLY the reverse-proxy HTTP port. Mosquitto (1883), Zigbee2MQTT admin
+# (8081) and the controller/HA APIs are never exposed directly — they are only
+# reachable inside the compose network and via Caddy. The role does not enable
+# or disable the firewall itself; it only adds an idempotent allow rule to the
+# firewall that is already present and running.
+ciirc_http_port: 8080

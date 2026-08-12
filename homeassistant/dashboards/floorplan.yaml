@@ -1,0 +1,128 @@
+# GENEROVÁNO skriptem scripts/generate-floorplan.ts — needit ručně.
+# Podklad homeassistant/www/floorplan.svg je VÝŘEZ původního výkresu 1:50
+# (260309 ASIST BYT CIIRK). Senzory jsou umístěné přes kalibraci na rastr výkresu.
+# Regeneruj po změně rozmístění: npm run floorplan:generate
+title: Půdorys
+views:
+  - title: Půdorys
+    path: pudorys
+    icon: mdi:floor-plan
+    type: panel
+    cards:
+      - type: picture-elements
+        image: /local/floorplan.svg?v=fd0860ff
+        elements:
+          - type: state-icon
+            entity: binary_sensor.ciirc_entrance_presence
+            icon: mdi:motion-sensor
+            title: Přítomnost u vstupu
+            tap_action:
+              action: more-info
+            style:
+              top: 68.6%
+              left: 28.5%
+              '--paper-item-icon-color': '#1f6feb'
+              color: '#1f6feb'
+              background: rgba(255, 255, 255, 0.85)
+              border-radius: 50%
+              padding: 4px
+          - type: state-badge
+            entity: sensor.ciirc_entrance_illuminance
+            title: Osvětlení u vstupu
+            style:
+              top: 68.6%
+              left: 34.5%
+          - type: state-icon
+            entity: binary_sensor.ciirc_entrance_door
+            icon: mdi:door
+            title: Vstupní dveře
+            tap_action:
+              action: more-info
+            style:
+              top: 79.5%
+              left: 28.5%
+              '--paper-item-icon-color': '#1f6feb'
+              color: '#1f6feb'
+              background: rgba(255, 255, 255, 0.85)
+              border-radius: 50%
+              padding: 4px
+          - type: state-badge
+            entity: sensor.ciirc_living_temperature
+            title: Teplota v obývacím prostoru
+            style:
+              top: 34.6%
+              left: 25.5%
+          - type: state-badge
+            entity: sensor.ciirc_living_humidity
+            title: Vlhkost v obývacím prostoru
+            style:
+              top: 34.6%
+              left: 31.5%
+          - type: state-icon
+            entity: light.ciirc_living_main
+            icon: mdi:ceiling-light
+            title: Hlavní světlo
+            tap_action:
+              action: more-info
+            style:
+              top: 34.6%
+              left: 37.5%
+              '--paper-item-icon-color': '#1f6feb'
+              color: '#1f6feb'
+              background: rgba(255, 255, 255, 0.85)
+              border-radius: 50%
+              padding: 4px
+          - type: state-icon
+            entity: light.ciirc_living_ambient
+            icon: mdi:led-strip-variant
+            title: Ambientní světlo
+            tap_action:
+              action: more-info
+            style:
+              top: 45.5%
+              left: 25.5%
+              '--paper-item-icon-color': '#1f6feb'
+              color: '#1f6feb'
+              background: rgba(255, 255, 255, 0.85)
+              border-radius: 50%
+              padding: 4px
+          - type: state-icon
+            entity: switch.ciirc_media_power
+            icon: mdi:television
+            title: Napájení media
+            tap_action:
+              action: more-info
+            style:
+              top: 45.5%
+              left: 31.5%
+              '--paper-item-icon-color': '#1f6feb'
+              color: '#1f6feb'
+              background: rgba(255, 255, 255, 0.85)
+              border-radius: 50%
+              padding: 4px
+          - type: state-icon
+            entity: cover.ciirc_demo_blinds
+            icon: mdi:blinds
+            title: Demo rolety
+            tap_action:
+              action: more-info
+            style:
+              top: 31.4%
+              left: 75.9%
+              '--paper-item-icon-color': '#1f6feb'
+              color: '#1f6feb'
+              background: rgba(255, 255, 255, 0.85)
+              border-radius: 50%
+              padding: 4px
+          - type: state-badge
+            entity: sensor.ciirc_energy_power
+            title: Okamžitý příkon
+            style:
+              top: 65.2%
+              left: 14.6%
+          - type: state-badge
+            entity: sensor.ciirc_energy_consumption
+            title: Spotřeba energie
+            style:
+              top: 65.2%
+              left: 20.6%

@@ -1,0 +1,31 @@
+id: presence-sensor
+name: Senzor přítomnosti
+category: binary_sensor
+expected_models:
+  - TS0202
+  - SNZB-03
+
+capabilities:
+  occupancy:
+    component: binary_sensor
+    device_class: occupancy
+    source_property: occupancy
+    value_type: boolean
+
+  illuminance:
+    component: sensor
+    device_class: illuminance
+    unit: lx
+    source_property: illuminance
+    value_type: number
+    min: 0
+    max: 100000
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

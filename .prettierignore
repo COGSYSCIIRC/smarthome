@@ -1,0 +1,9 @@
+**/dist/**
+**/node_modules/**
+package-lock.json
+runtime/**
+docs/.vitepress/cache/**
+docs/.vitepress/dist/**
+
+# Home Assistant YAML uses custom !include tags + anchors; keep it as authored.
+homeassistant/**

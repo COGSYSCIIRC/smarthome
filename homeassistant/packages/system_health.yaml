@@ -1,0 +1,50 @@
+# Balíček: systémové MQTT senzory čtoucí retained topics Showroom Controlleru.
+# Připojení k brokeru zajišťuje config entry (ha-bootstrap); zde jen entity.
+#
+# Pozn.: ručně konfigurované MQTT senzory nepodporují `object_id` (HA 2026.7 ho
+# odmítá). Stabilní entity_id (sensor.ciirc_*) je proto odvozené ze `name`, které
+# je zvolené tak, aby se naslugovalo na požadované id. Zobrazovaný název přebíjejí
+# jednotlivé karty dashboardů (Přehled/Servis).
+mqtt:
+  sensor:
+    - name: CIIRC controller status
+      unique_id: ciirc_controller_status
+      icon: mdi:server-network
+      state_topic: ciirc/showroom/v1/ciirc-showroom/system/status
+      value_template: "{{ value_json.controller }}"
+
+    - name: CIIRC mqtt status
+      unique_id: ciirc_mqtt_status
+      icon: mdi:transit-connection-variant
+      state_topic: ciirc/showroom/v1/ciirc-showroom/system/status
+      value_template: "{{ value_json.mqtt }}"
+
+    - name: CIIRC devices online
+      unique_id: ciirc_devices_online
+      icon: mdi:check-network-outline
+      state_class: measurement
+      state_topic: ciirc/showroom/v1/ciirc-showroom/system/status
+      value_template: "{{ value_json.devices_online }}"
+      json_attributes_topic: ciirc/showroom/v1/ciirc-showroom/system/status
+
+    - name: CIIRC release
+      unique_id: ciirc_release
+      icon: mdi:tag-outline
+      state_topic: ciirc/showroom/v1/ciirc-showroom/system/release
+      value_template: "{{ value_json.platform_version }}"
+      json_attributes_topic: ciirc/showroom/v1/ciirc-showroom/system/release
+
+    - name: CIIRC last acceptance
+      unique_id: ciirc_last_acceptance
+      icon: mdi:clipboard-check-outline
+      state_topic: ciirc/showroom/v1/ciirc-showroom/system/acceptance
+      value_template: "{{ value_json.result }}"
+      json_attributes_topic: ciirc/showroom/v1/ciirc-showroom/system/acceptance
+
+    - name: CIIRC drift
+      unique_id: ciirc_drift
+      icon: mdi:vector-difference
+      state_class: measurement
+      state_topic: ciirc/showroom/v1/ciirc-showroom/system/drift
+      value_template: "{{ (value_json.drift | default([])) | count }}"
+      json_attributes_topic: ciirc/showroom/v1/ciirc-showroom/system/drift

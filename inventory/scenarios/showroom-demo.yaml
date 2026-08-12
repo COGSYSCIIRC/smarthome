@@ -1,0 +1,32 @@
+id: showroom-demo
+name: Ukázkový scénář showroomu
+description: Postupné rozsvícení, ambientní světlo, částečné zatažení rolet a zapnutí media.
+steps:
+  - set:
+      role: living_main_light
+      values:
+        state: "ON"
+        brightness: 80
+  - wait: 1s
+  - set:
+      role: living_main_light
+      values:
+        state: "ON"
+        brightness: 230
+  - set:
+      role: living_ambient_light
+      values:
+        state: "ON"
+        brightness: 160
+  - set:
+      role: demo_blinds
+      values:
+        position: 50
+  - set:
+      role: media_power
+      values:
+        state: "ON"
+  - set:
+      role: energy_power
+      values:
+        power: 340

@@ -1,0 +1,23 @@
+---
+# Defaults for the `app` role.
+ciirc_user: ciirc
+ciirc_group: ciirc
+ciirc_install_dir: /opt/ciirc-smarthome-showroom
+ciirc_runtime_dir: /var/lib/ciirc-smarthome-showroom
+
+# Release artifact (tarball produced by the CI `package` stage).
+ciirc_release_artifact: ../../dist/ciirc-showroom-latest.tar.gz
+
+# Compose file used on the server (production by default).
+ciirc_compose_file: compose.production.yaml
+
+# Reverse-proxy port and health endpoint used for the readiness gate.
+ciirc_http_port: 8080
+ciirc_health_path: /healthz
+
+# Run acceptance checks after the stack is healthy.
+ciirc_run_acceptance: true
+
+# Registry / tag the compose file resolves images from.
+ciirc_registry_image: registry.example.com/ciirc/smarthome-showroom
+ciirc_image_tag: "1.0.0"

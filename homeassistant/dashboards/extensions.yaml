@@ -1,0 +1,147 @@
+# Dashboard: Rozšíření. Reálně pořízená zařízení VZ29 (2026-07) doplněná nad rámec
+# původních 11 rolí. Pouze standardní karty Lovelace; entity vznikají přes MQTT discovery.
+title: Rozšíření
+views:
+  - title: Rozšíření
+    path: rozsireni
+    icon: mdi:puzzle-plus
+    cards:
+      - type: markdown
+        content: >
+          ## Rozšíření showroomu
+          Nově integrovaná zařízení VZ29 (senzory, světla, spínače, radary, kvalita vzduchu).
+          Podrobnosti k produktům viz dokumentace → Katalog hardwaru.
+
+      # --- Vstup ---------------------------------------------------------------
+      - type: entities
+        title: Vstup
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.ciirc_entrance_presence_radar
+            name: Radar přítomnosti
+          - entity: sensor.ciirc_entrance_presence_radar_illuminance
+            name: Osvětlení (radar)
+          - entity: binary_sensor.ciirc_entrance_contact_temp
+            name: Kontakt dveří
+          - entity: sensor.ciirc_entrance_contact_temp_temperature
+            name: Teplota u vstupu
+          - entity: sensor.ciirc_entrance_contact_temp_battery
+            name: Kontakt – baterie
+          - entity: binary_sensor.ciirc_entrance_doorbell
+            name: Zvonek
+          - entity: binary_sensor.ciirc_entrance_doorbell_motion
+            name: Zvonek – pohyb
+
+      # --- Obývací prostor -----------------------------------------------------
+      - type: horizontal-stack
+        cards:
+          - type: light
+            entity: light.ciirc_living_bulb
+            name: Barevná žárovka
+          - type: light
+            entity: light.ciirc_living_ceiling
+            name: Stropní světlo
+
+      - type: entities
+        title: Obývací prostor – ovládání
+        show_header_toggle: false
+        entities:
+          - entity: switch.ciirc_living_wall_switch
+            name: Nástěnný vypínač
+          - entity: cover.ciirc_living_wifi_blinds
+            name: WiFi roleta
+          - entity: switch.ciirc_living_irrigation
+            name: Zavlažování
+
+      - type: entities
+        title: Obývací prostor – prostředí
+        show_header_toggle: false
+        entities:
+          - entity: sensor.ciirc_living_radiator_valve
+            name: Termohlavice – teplota
+          - entity: sensor.ciirc_living_radiator_valve_battery
+            name: Termohlavice – baterie
+          - entity: binary_sensor.ciirc_living_presence_radar
+            name: Radar přítomnosti (5.8 GHz)
+          - entity: sensor.ciirc_living_presence_radar_illuminance
+            name: Osvětlení (radar)
+          - entity: binary_sensor.ciirc_living_presence_mmwave
+            name: mmWave přítomnost (60 GHz)
+
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.ciirc_living_co2
+            name: CO2 (obývák)
+            unit: ppm
+            min: 400
+            max: 2000
+            severity:
+              green: 400
+              yellow: 1000
+              red: 1400
+          - type: gauge
+            entity: sensor.ciirc_living_air_quality
+            name: VOC
+            unit: ppb
+            min: 0
+            max: 1000
+            severity:
+              green: 0
+              yellow: 300
+              red: 600
+
+      - type: entities
+        title: Obývací prostor – kvalita vzduchu
+        show_header_toggle: false
+        entities:
+          - entity: sensor.ciirc_living_co2_temperature
+            name: CO2 senzor – teplota
+          - entity: sensor.ciirc_living_co2_humidity
+            name: CO2 senzor – vlhkost
+          - entity: sensor.ciirc_living_air_quality_temperature
+            name: VOC senzor – teplota
+          - entity: sensor.ciirc_living_air_quality_humidity
+            name: VOC senzor – vlhkost
+          - entity: sensor.ciirc_living_air_quality_battery
+            name: VOC senzor – baterie
+
+      # --- Ložnice (demo zóna) -------------------------------------------------
+      - type: entities
+        title: Ložnice
+        show_header_toggle: false
+        entities:
+          - entity: sensor.ciirc_demo_temp_humidity
+            name: Teplota
+          - entity: sensor.ciirc_demo_temp_humidity_humidity
+            name: Vlhkost
+          - entity: sensor.ciirc_demo_temp_humidity_battery
+            name: Teplota/vlhkost – baterie
+          - entity: sensor.ciirc_demo_illuminance
+            name: Osvětlení
+          - entity: sensor.ciirc_demo_illuminance_battery
+            name: Osvětlení – baterie
+          - entity: binary_sensor.ciirc_demo_fall_radar
+            name: Radar přítomnosti (24 GHz)
+          - entity: binary_sensor.ciirc_demo_fall_radar_fall
+            name: Detekce pádu
+          - entity: sensor.ciirc_demo_fall_radar_illuminance
+            name: Osvětlení (radar)
+          - entity: sensor.ciirc_demo_co2
+            name: CO2 (ložnice)
+          - entity: sensor.ciirc_demo_co2_temperature
+            name: CO2 senzor – teplota
+          - entity: sensor.ciirc_demo_co2_humidity
+            name: CO2 senzor – vlhkost
+
+      # --- Energetika (koupelna) ----------------------------------------------
+      - type: entities
+        title: Energetika – měřená zásuvka (Homematic IP)
+        show_header_toggle: false
+        entities:
+          - entity: switch.ciirc_energy_metered_plug
+            name: Zásuvka
+          - entity: sensor.ciirc_energy_metered_plug_power
+            name: Okamžitý příkon
+          - entity: sensor.ciirc_energy_metered_plug_energy
+            name: Spotřeba energie

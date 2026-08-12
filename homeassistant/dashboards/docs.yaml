@@ -1,0 +1,9 @@
+title: Dokumentace
+views:
+  - title: Dokumentace
+    path: docs
+    panel: true
+    cards:
+      - type: iframe
+        url: /docs/
+        aspect_ratio: 100%

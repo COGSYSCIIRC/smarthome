@@ -1,0 +1,97 @@
+# CIIRC Smart Home Showroom – hlavní konfigurace Home Assistant.
+# Cílová verze: Home Assistant Container 2026.7.2.
+#
+# Entity (light.*, sensor.*, binary_sensor.*, cover.*, switch.*) NEJSOU
+# definovány zde – vznikají automaticky přes MQTT discovery, které
+# publikuje samostatná služba "Showroom Controller". Tato konfigurace
+# pouze pracuje se stabilními logickými entity_id a nikdy neodkazuje
+# na interní device_id Home Assistantu.
+
+default_config:
+
+homeassistant:
+  name: CIIRC Smart Home Showroom
+  latitude: 50.1037711
+  longitude: 14.3945119
+  elevation: 235
+  unit_system: metric
+  time_zone: Europe/Prague
+  currency: CZK
+  country: CZ
+  # Každý soubor v adresáři packages je načten jako samostatný balíček.
+  packages: !include_dir_named packages
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 127.0.0.1
+    - ::1
+  ip_ban_enabled: true
+  login_attempts_threshold: 5
+
+frontend:
+  themes: !include_dir_merge_named themes
+
+# Odkazy v postranním panelu na dokumentaci a API řadiče jsou realizovány
+# přes Lovelace panel-dashboardy s kartou `iframe` (panel_iframe byl v HA 2026.7
+# odstraněn). Caddy zpřístupňuje /docs/ a /showroom-api/ na stejném originu.
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+lovelace:
+  mode: yaml
+  # Výchozí přehledový dashboard (Přehled) je definován přes
+  # ui-lovelace.yaml, který vkládá dashboards/overview.yaml.
+  dashboards:
+    ciirc-floorplan:
+      mode: yaml
+      filename: dashboards/floorplan.yaml
+      title: Půdorys
+      icon: mdi:floor-plan
+      show_in_sidebar: true
+    ciirc-demo:
+      mode: yaml
+      filename: dashboards/demo.yaml
+      title: Demo
+      icon: mdi:presentation-play
+      show_in_sidebar: true
+    ciirc-extensions:
+      mode: yaml
+      filename: dashboards/extensions.yaml
+      title: Rozšíření
+      icon: mdi:puzzle-plus
+      show_in_sidebar: true
+    ciirc-service:
+      mode: yaml
+      filename: dashboards/service.yaml
+      title: Servis
+      icon: mdi:wrench
+      show_in_sidebar: true
+      require_admin: true
+    ciirc-docs:
+      mode: yaml
+      filename: dashboards/docs.yaml
+      title: Dokumentace
+      icon: mdi:book-open-variant
+      show_in_sidebar: true
+    ciirc-api:
+      mode: yaml
+      filename: dashboards/api.yaml
+      title: CIIRC API
+      icon: mdi:api
+      show_in_sidebar: true
+
+logger:
+  default: info
+
+recorder:
+  purge_keep_days: 10
+  commit_interval: 30
+
+# MQTT: připojení k brokeru (config entry) vytváří ha-bootstrap,
+# broker se zde záměrně NEuvádí. YAML klíč `mqtt:` v balíčcích
+# (viz packages/system_health.yaml) pouze doplňuje odvozené entity.

@@ -1,0 +1,15 @@
+id: radar-presence
+name: Radarový senzor přítomnosti
+category: binary_sensor
+# Skutečně pořízený kus: Aqara Human Presence Sensor FP1 (RTCZCGQ11LM,
+# Zigbee 3.0, 60GHz mmWave) — detekce přítomnosti i nepatrných pohybů.
+expected_models:
+  - RTCZCGQ11LM
+  - FP1
+
+capabilities:
+  occupancy:
+    component: binary_sensor
+    device_class: occupancy
+    source_property: presence
+    value_type: boolean

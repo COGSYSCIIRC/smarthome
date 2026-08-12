@@ -1,0 +1,18 @@
+# Balíček: odvozené pomocné entity pro osvětlení.
+
+template:
+  - binary_sensor:
+      - name: Svítí nějaké světlo
+        unique_id: ciirc_light_any_on
+        icon: mdi:lightbulb-group
+        state: >
+          {{ is_state('light.ciirc_living_main', 'on')
+             or is_state('light.ciirc_living_ambient', 'on') }}
+  - sensor:
+      - name: Počet rozsvícených světel
+        unique_id: ciirc_lights_on_count
+        icon: mdi:counter
+        state_class: measurement
+        state: >
+          {{ ['light.ciirc_living_main', 'light.ciirc_living_ambient']
+             | select('is_state', 'on') | list | count }}

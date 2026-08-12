@@ -1,0 +1,21 @@
+# Balíček: odvozené energetické entity a měřič spotřeby.
+
+template:
+  - sensor:
+      - name: Aktuální výkon kW
+        unique_id: ciirc_energy_power_kw
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: kW
+        availability: "{{ has_value('sensor.ciirc_energy_power') }}"
+        state: "{{ (states('sensor.ciirc_energy_power') | float(0)) / 1000 }}"
+
+utility_meter:
+  ciirc_energy_daily:
+    name: Denní spotřeba
+    source: sensor.ciirc_energy_consumption
+    cycle: daily
+  ciirc_energy_monthly:
+    name: Měsíční spotřeba
+    source: sensor.ciirc_energy_consumption
+    cycle: monthly

@@ -1,0 +1,50 @@
+# Balíček: automatizace vstupního prostoru (přítomnost, osvětlení).
+
+automation:
+  - id: entrance_light_on_arrival
+    alias: Vstup – rozsvícení při příchodu
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.ciirc_entrance_presence
+        from: "off"
+        to: "on"
+    conditions:
+      # Rozsvítit jen při šeru.
+      - condition: numeric_state
+        entity_id: sensor.ciirc_entrance_illuminance
+        below: 100
+      # V nouzovém režimu osvětlení neřídí tato automatizace.
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: input_select.showroom_mode
+            state: emergency
+    actions:
+      - action: light.turn_on
+        target:
+          entity_id: light.ciirc_living_main
+
+  - id: entrance_light_off_departure
+    alias: Vstup – zhasnutí po odchodu
+    mode: single
+    triggers:
+      # Spustí se, až přítomnost mizí po nastavenou dobu.
+      # from: "on" zabraňuje falešnému spuštění po restartu
+      # (přechod unavailable -> off).
+      - trigger: state
+        entity_id: binary_sensor.ciirc_entrance_presence
+        from: "on"
+        to: "off"
+        for:
+          seconds: "{{ states('input_number.presence_light_off_delay') | int(120) }}"
+    conditions:
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: input_select.showroom_mode
+            state: emergency
+    actions:
+      - action: light.turn_off
+        target:
+          entity_id: light.ciirc_living_main

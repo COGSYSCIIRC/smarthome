@@ -1,0 +1,109 @@
+# Balíček: výstrahy (nízká baterie, nedostupnost zařízení) a systémový alarm.
+
+input_boolean:
+  system_alarm:
+    name: Systémový alarm
+    icon: mdi:alarm-light
+
+automation:
+  - id: alert_low_battery
+    alias: Nízká baterie
+    mode: queued
+    max: 10
+    triggers:
+      - trigger: numeric_state
+        entity_id:
+          - sensor.ciirc_entrance_presence_battery
+          - sensor.ciirc_entrance_door_battery
+          - sensor.ciirc_living_temperature_battery
+        # numeric_state below must be a static number in this HA version.
+        below: 20
+    conditions:
+      # Ignorovat neplatné hodnoty (např. po restartu zařízení).
+      - condition: template
+        value_template: >
+          {{ trigger.to_state is not none
+             and trigger.to_state.state not in ['unknown', 'unavailable'] }}
+    actions:
+      - action: persistent_notification.create
+        data:
+          # Stabilní id na zařízení – opakované hlášení nespamuje.
+          notification_id: "low_battery_{{ trigger.entity_id }}"
+          title: Nízká baterie
+          message: >
+            Zařízení {{ trigger.to_state.attributes.friendly_name | default(trigger.entity_id) }}
+            hlásí nízkou baterii: {{ trigger.to_state.state }} %.
+
+  - id: alert_device_offline
+    alias: Zařízení offline
+    mode: queued
+    max: 15
+    triggers:
+      - trigger: state
+        entity_id: &monitored_entities
+          - binary_sensor.ciirc_entrance_presence
+          - binary_sensor.ciirc_entrance_door
+          - sensor.ciirc_entrance_illuminance
+          - sensor.ciirc_living_temperature
+          - sensor.ciirc_living_humidity
+          - light.ciirc_living_main
+          - light.ciirc_living_ambient
+          - cover.ciirc_demo_blinds
+          - switch.ciirc_media_power
+          - sensor.ciirc_energy_power
+          - sensor.ciirc_energy_consumption
+        to: unavailable
+        for:
+          minutes: "{{ states('input_number.device_offline_timeout') | int(5) }}"
+    actions:
+      - action: persistent_notification.create
+        data:
+          notification_id: "offline_{{ trigger.entity_id }}"
+          title: Zařízení nedostupné
+          message: >
+            Zařízení {{ trigger.entity_id }} je nedostupné déle než
+            {{ states('input_number.device_offline_timeout') }} min.
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.system_alarm
+
+  - id: alert_device_online
+    alias: Zařízení online – zrušení alarmu
+    mode: queued
+    max: 15
+    triggers:
+      - trigger: state
+        entity_id: *monitored_entities
+        from: unavailable
+    conditions:
+      # Reagovat jen na přechod do reálného (platného) stavu.
+      - condition: template
+        value_template: >
+          {{ trigger.to_state is not none
+             and trigger.to_state.state not in ['unknown', 'unavailable'] }}
+    actions:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: "offline_{{ trigger.entity_id }}"
+      # Alarm zrušit jen tehdy, není-li žádné jiné zařízení nedostupné.
+      - if:
+          - condition: template
+            value_template: >
+              {{ ['binary_sensor.ciirc_entrance_presence',
+                  'binary_sensor.ciirc_entrance_door',
+                  'sensor.ciirc_entrance_illuminance',
+                  'sensor.ciirc_living_temperature',
+                  'sensor.ciirc_living_humidity',
+                  'light.ciirc_living_main',
+                  'light.ciirc_living_ambient',
+                  'cover.ciirc_demo_blinds',
+                  'switch.ciirc_media_power',
+                  'sensor.ciirc_energy_power',
+                  'sensor.ciirc_energy_consumption']
+                 | map('states')
+                 | select('in', ['unavailable', 'unknown'])
+                 | list | count == 0 }}
+        then:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.system_alarm

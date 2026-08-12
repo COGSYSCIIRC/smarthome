@@ -1,0 +1,40 @@
+# Balíček: odvozené klimatické entity (teplota, vlhkost, komfort).
+
+template:
+  - sensor:
+      - name: Obývací pokoj teplota
+        unique_id: ciirc_living_temperature_view
+        device_class: temperature
+        state_class: measurement
+        unit_of_measurement: "°C"
+        availability: "{{ has_value('sensor.ciirc_living_temperature') }}"
+        state: "{{ states('sensor.ciirc_living_temperature') }}"
+
+      - name: Obývací pokoj vlhkost
+        unique_id: ciirc_living_humidity_view
+        device_class: humidity
+        state_class: measurement
+        unit_of_measurement: "%"
+        availability: "{{ has_value('sensor.ciirc_living_humidity') }}"
+        state: "{{ states('sensor.ciirc_living_humidity') }}"
+
+      - name: Komfort obývacího pokoje
+        unique_id: ciirc_living_comfort
+        icon: mdi:sofa
+        availability: >
+          {{ has_value('sensor.ciirc_living_temperature')
+             and has_value('sensor.ciirc_living_humidity') }}
+        state: >
+          {% set t = states('sensor.ciirc_living_temperature') | float(0) %}
+          {% set h = states('sensor.ciirc_living_humidity') | float(0) %}
+          {% if 20 <= t <= 25 and 30 <= h <= 60 %}
+            Komfortní
+          {% elif t < 20 %}
+            Chladno
+          {% elif t > 25 %}
+            Teplo
+          {% elif h > 60 %}
+            Vlhko
+          {% else %}
+            Sucho
+          {% endif %}

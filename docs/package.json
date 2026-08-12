@@ -1,0 +1,20 @@
+{
+  "name": "@ciirc/docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview",
+    "build": "vitepress build"
+  },
+  "dependencies": {
+    "@ciirc/contracts": "1.0.0",
+    "yaml": "2.7.0",
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

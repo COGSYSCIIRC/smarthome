@@ -1,0 +1,20 @@
+---
+# Defaults for the `docker` role.
+
+# Add the ciirc service user to the docker group so it can run compose.
+ciirc_user: ciirc
+
+# Debian-family: use Docker's official apt repository.
+docker_apt_gpg_url: https://download.docker.com/linux/{{ ansible_distribution | lower }}/gpg
+docker_apt_repo: >-
+  deb [arch={{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}
+  signed-by=/etc/apt/keyrings/docker.asc]
+  https://download.docker.com/linux/{{ ansible_distribution | lower }}
+  {{ ansible_distribution_release }} stable
+
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin

@@ -1,0 +1,8 @@
+id: low-battery
+name: Nízká baterie
+description: Sníží baterii senzoru přítomnosti pod 20 % pro test upozornění.
+steps:
+  - set:
+      role: entrance_presence
+      values:
+        battery: 15

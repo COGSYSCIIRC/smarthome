@@ -1,0 +1,173 @@
+# CIIRC Smart Home Showroom — local simulation stack.
+# Fully functional with simulated devices; no physical hardware required.
+#   docker compose up -d   (or: make up)
+name: ciirc-showroom
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+networks:
+  ciirc:
+    driver: bridge
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:${MOSQUITTO_VERSION:-2.1.2-alpine}
+    restart: unless-stopped
+    logging: *default-logging
+    networks: [ciirc]
+    ports:
+      # Exposed only on localhost of the host, not the whole LAN.
+      - "127.0.0.1:1883:1883"
+    environment:
+      MOSQUITTO_CONTROLLER_PASSWORD: ${MOSQUITTO_CONTROLLER_PASSWORD:?set in .env}
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./runtime/mosquitto/data:/mosquitto/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mosquitto_sub -h 127.0.0.1 -u showroom-controller -P "$$MOSQUITTO_CONTROLLER_PASSWORD" -t health -C 1 -W 2 -E || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+
+  device-simulator:
+    build:
+      context: .
+      dockerfile: apps/device-simulator/Dockerfile
+      args:
+        NODE_VERSION: ${NODE_VERSION:-24.16.0-alpine}
+    restart: unless-stopped
+    logging: *default-logging
+    networks: [ciirc]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      MQTT_USERNAME: device-simulator
+      MQTT_PASSWORD: ${MOSQUITTO_SIM_PASSWORD:?set in .env}
+      SITE_ID: ${SITE_ID:-ciirc-showroom}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      INVENTORY_DIR: /app/inventory
+      RUNTIME_DIR: /data
+      SIMULATOR_TOKEN: ${SIMULATOR_TOKEN:?set in .env}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./inventory:/app/inventory:ro
+      - ./runtime/simulator:/data
+
+  showroom-controller:
+    build:
+      context: .
+      dockerfile: apps/showroom-controller/Dockerfile
+      args:
+        NODE_VERSION: ${NODE_VERSION:-24.16.0-alpine}
+    restart: unless-stopped
+    logging: *default-logging
+    networks: [ciirc]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      device-simulator:
+        condition: service_started
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      MQTT_USERNAME: showroom-controller
+      MQTT_PASSWORD: ${MOSQUITTO_CONTROLLER_PASSWORD:?set in .env}
+      SITE_ID: ${SITE_ID:-ciirc-showroom}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      INVENTORY_DIR: /app/inventory
+      RELEASE_MANIFEST: /app/release-manifest.json
+      CONTROLLER_TOKEN: ${CONTROLLER_TOKEN:?set in .env}
+      SIMULATOR_URL: http://device-simulator:3001
+      SIMULATOR_TOKEN: ${SIMULATOR_TOKEN:?set in .env}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./inventory:/app/inventory:ro
+      - ./release-manifest.json:/app/release-manifest.json:ro
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:${HOMEASSISTANT_VERSION:-2026.7.2}
+    restart: unless-stopped
+    logging: *default-logging
+    networks: [ciirc]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Prague
+    volumes:
+      - ./runtime/homeassistant:/config
+      - ./homeassistant/configuration.yaml:/config/configuration.yaml:ro
+      - ./homeassistant/automations.yaml:/config/automations.yaml:ro
+      - ./homeassistant/scripts.yaml:/config/scripts.yaml:ro
+      - ./homeassistant/scenes.yaml:/config/scenes.yaml:ro
+      - ./homeassistant/ui-lovelace.yaml:/config/ui-lovelace.yaml:ro
+      - ./homeassistant/packages:/config/packages:ro
+      - ./homeassistant/dashboards:/config/dashboards:ro
+      - ./homeassistant/themes:/config/themes:ro
+      - ./homeassistant/blueprints:/config/blueprints:ro
+      - ./homeassistant/www:/config/www:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8123/manifest.json')" || exit 1
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+  ha-bootstrap:
+    build:
+      context: .
+      dockerfile: apps/ha-bootstrap/Dockerfile
+      args:
+        NODE_VERSION: ${NODE_VERSION:-24.16.0-alpine}
+    restart: "no"
+    logging: *default-logging
+    networks: [ciirc]
+    depends_on:
+      homeassistant:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    environment:
+      HA_BASE_URL: http://homeassistant:8123
+      HA_CLIENT_ID: ${PUBLIC_BASE_URL:-http://localhost:8080/}
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_USERNAME: homeassistant
+      MQTT_PASSWORD: ${MOSQUITTO_HA_PASSWORD:?set in .env}
+      MQTT_DISCOVERY_PREFIX: homeassistant
+      SECRETS_DIR: /run/secrets
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./runtime/secrets:/run/secrets
+
+  caddy:
+    build:
+      context: .
+      dockerfile: caddy/Dockerfile
+      args:
+        CADDY_VERSION: ${CADDY_VERSION:-2.11.1-alpine}
+    restart: unless-stopped
+    logging: *default-logging
+    networks: [ciirc]
+    depends_on:
+      homeassistant:
+        condition: service_started
+      showroom-controller:
+        condition: service_started
+    environment:
+      CADDY_SITE_ADDRESS: ${CADDY_SITE_ADDRESS:-:8080}
+    ports:
+      - "${CADDY_HTTP_PORT:-8080}:8080"
+    volumes:
+      - ./runtime/caddy/data:/data
+      - ./runtime/caddy/config:/config

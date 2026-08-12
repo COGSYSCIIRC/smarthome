@@ -1,0 +1,18 @@
+id: visitor-enters
+name: Návštěvník vstupuje
+description: Otevření dveří, detekce přítomnosti a následné zavření dveří.
+steps:
+  - set:
+      role: entrance_door
+      values:
+        open: true
+  - wait: 500ms
+  - set:
+      role: entrance_presence
+      values:
+        occupancy: true
+  - wait: 3s
+  - set:
+      role: entrance_door
+      values:
+        open: false

@@ -1,0 +1,36 @@
+---
+# CIIRC Smart Home Showroom Platform — provisioning & deployment playbook.
+#
+# Provisions a showroom server and deploys the pinned container stack.
+# Supports both the Debian family (Debian/Ubuntu, apt/ufw) and the RedHat
+# family (Fedora/RHEL/Rocky, dnf/firewalld).
+#
+# Usage:
+#     ansible-playbook -i inventory.yaml playbook.yaml
+#     ansible-playbook -i inventory.yaml playbook.yaml --tags app     # redeploy only
+#
+# The `app` role invokes the production safety gate via the shipped scripts;
+# it will refuse to bring up production while the inventory is not commissioned.
+- name: Provision and deploy the CIIRC Smart Home Showroom
+  hosts: showroom
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Assert a supported operating system family
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family in ['Debian', 'RedHat']
+        fail_msg: >-
+          Unsupported OS family '{{ ansible_os_family }}'. This playbook supports
+          the Debian family (Debian/Ubuntu) and the RedHat family (Fedora/RHEL).
+
+  roles:
+    - role: common
+      tags: [common]
+    - role: docker
+      tags: [docker]
+    - role: firewall
+      tags: [firewall]
+    - role: app
+      tags: [app]

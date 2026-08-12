@@ -1,0 +1,26 @@
+id: illuminance-sensor
+name: Senzor osvětlení
+category: sensor
+# Skutečně pořízený kus: Xiaomi Mi Light Detection Sensor (GZCGQ01LM, Zigbee 3.0),
+# rozsah 0–83 000 lx.
+expected_models:
+  - GZCGQ01LM
+
+capabilities:
+  illuminance:
+    component: sensor
+    device_class: illuminance
+    unit: lx
+    source_property: illuminance
+    value_type: number
+    min: 0
+    max: 83000
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

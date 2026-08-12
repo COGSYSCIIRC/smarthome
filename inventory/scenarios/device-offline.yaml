@@ -1,0 +1,7 @@
+id: device-offline
+name: Zařízení offline
+description: Přepne povinný senzor do stavu offline pro test systémového alarmu.
+steps:
+  - availability:
+      role: entrance_presence
+      online: false

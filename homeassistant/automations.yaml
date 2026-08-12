@@ -1,0 +1,3 @@
+# Produkční automatizace jsou v adresáři packages/. Tento soubor musí
+# existovat kvůli editoru automatizací v UI a zůstává prázdný.
+[]

@@ -1,0 +1,29 @@
+id: radiator-valve
+name: Termostatická hlavice
+category: sensor
+# Skutečně pořízený kus: Tesla Smart Thermostatic Valve TV500 (Zigbee).
+# Normalizovaná vrstva controlleru vystavuje čitelné veličiny (teplota, baterie);
+# nastavení požadované teploty (setpoint) probíhá nativní climate entitou ze
+# Zigbee2MQTT — viz karta zařízení v dokumentaci.
+expected_models:
+  - TV500
+  - TSL23_012
+
+capabilities:
+  local_temperature:
+    component: sensor
+    device_class: temperature
+    unit: "°C"
+    source_property: local_temperature
+    value_type: number
+    min: 0
+    max: 50
+
+  battery:
+    component: sensor
+    device_class: battery
+    unit: "%"
+    source_property: battery
+    value_type: number
+    min: 0
+    max: 100

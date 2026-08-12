@@ -1,0 +1,38 @@
+# Overlay adding real Zigbee hardware via Zigbee2MQTT.
+# Usage: docker compose -f compose.yaml -f compose.hardware.yaml up -d
+#        (or: make up-hardware)
+# Other showroom devices remain simulated; only roles bound to zigbee2mqtt use
+# the real adapter. Requires ZIGBEE_ADAPTER_PATH (a stable /dev/serial/by-id path).
+name: ciirc-showroom
+
+services:
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:${ZIGBEE2MQTT_VERSION:-2.12.1}
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks: [ciirc]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Prague
+    ports:
+      # Frontend on localhost only (local/staging). Never public.
+      - "127.0.0.1:8099:8099"
+    devices:
+      - "${ZIGBEE_ADAPTER_PATH:?set ZIGBEE_ADAPTER_PATH to a /dev/serial/by-id path}:/dev/ttyACM0"
+    volumes:
+      - ./runtime/zigbee2mqtt:/app/data
+      - /run/udev:/run/udev:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1:8099/ || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s

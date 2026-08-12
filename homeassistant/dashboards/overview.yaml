@@ -1,0 +1,121 @@
+# Dashboard: Přehled (výchozí). Pouze standardní karty Lovelace.
+title: Přehled
+views:
+  - title: Přehled
+    path: prehled
+    icon: mdi:home
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: markdown
+            content: >
+              ## CIIRC Smart Home Showroom
+              Aktuální provozní přehled showroomu.
+          - type: entities
+            title: Provoz
+            show_header_toggle: false
+            entities:
+              - entity: input_select.showroom_mode
+                name: Režim showroomu
+              - entity: input_boolean.system_alarm
+                name: Systémový alarm
+
+      - type: conditional
+        conditions:
+          - entity: input_boolean.system_alarm
+            state: "on"
+        card:
+          type: markdown
+          content: >
+            ### ⚠️ Aktivní systémový alarm
+            Nejméně jedno zařízení je nedostupné. Podrobnosti viz dashboard Servis.
+
+      - type: glance
+        title: Vstup
+        columns: 3
+        entities:
+          - entity: binary_sensor.ciirc_entrance_presence
+            name: Přítomnost
+          - entity: binary_sensor.ciirc_entrance_door
+            name: Dveře
+          - entity: sensor.ciirc_entrance_illuminance
+            name: Osvětlení
+
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.ciirc_living_temperature
+            name: Teplota
+            unit: "°C"
+            min: 0
+            max: 40
+            severity:
+              green: 20
+              yellow: 26
+              red: 30
+          - type: gauge
+            entity: sensor.ciirc_living_humidity
+            name: Vlhkost
+            unit: "%"
+            min: 0
+            max: 100
+            severity:
+              green: 30
+              yellow: 60
+              red: 75
+
+      - type: entities
+        title: Klima
+        entities:
+          - entity: sensor.komfort_obyvaciho_pokoje
+            name: Komfort
+
+      - type: light
+        entity: light.ciirc_living_main
+        name: Hlavní světlo
+
+      - type: light
+        entity: light.ciirc_living_ambient
+        name: Ambientní světlo
+
+      - type: entities
+        title: Žaluzie a média
+        entities:
+          - entity: cover.ciirc_demo_blinds
+            name: Žaluzie
+          - entity: switch.ciirc_media_power
+            name: Média
+
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.ciirc_energy_power
+            name: Výkon
+            unit: W
+            min: 0
+            max: 3000
+          - type: entity
+            entity: sensor.ciirc_energy_consumption
+            name: Spotřeba
+
+      - type: entities
+        title: Stav systému
+        entities:
+          - entity: sensor.ciirc_controller_status
+            name: Řadič
+          - entity: sensor.ciirc_mqtt_status
+            name: MQTT
+          - entity: sensor.ciirc_devices_online
+            name: Zařízení online
+          - entity: sensor.ciirc_release
+            name: Verze platformy
+
+      - type: entities
+        title: Baterie
+        entities:
+          - entity: sensor.ciirc_entrance_presence_battery
+            name: Přítomnost – baterie
+          - entity: sensor.ciirc_entrance_door_battery
+            name: Dveře – baterie
+          - entity: sensor.ciirc_living_temperature_battery
+            name: Teplota – baterie
