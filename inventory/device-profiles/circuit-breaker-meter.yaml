@@ -1,0 +1,40 @@
+id: circuit-breaker-meter
+name: Měřené DIN relé jističového okruhu
+category: switch
+# Zamýšlený kus: SONOFF BASIC-ZB1GSP (Zigbee 3.0 DIN lišta, 32A/7680W,
+# spínání + měření U/I/P/E) — pro měření jednotlivých okruhů přímo v
+# rozvaděči, na rozdíl od metered-plug (zásuvka). Do platformy vstupuje přes
+# Zigbee2MQTT (potvrzeno na zigbee2mqtt.io/devices/BASIC-ZB1GSP.html).
+# Pozn.: SONOFF POWR320D byl původně zvažován, ale je to WiFi/eWeLink
+# zařízení, ne Zigbee — nekompatibilní se Zigbee2MQTT/ZHA.
+expected_models:
+  - BASIC-ZB1GSP
+
+capabilities:
+  power_state:
+    component: switch
+    device_class: switch
+    source_property: state
+    value_type: enum
+    values:
+      - "ON"
+      - "OFF"
+    commandable: true
+
+  power:
+    component: sensor
+    device_class: power
+    unit: W
+    source_property: power
+    value_type: number
+    min: 0
+    max: 7360
+
+  energy:
+    component: sensor
+    device_class: energy
+    unit: kWh
+    source_property: energy
+    value_type: number
+    min: 0
+    max: 1000000

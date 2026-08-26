@@ -1,8 +1,11 @@
 id: radar-presence-fall
 name: Radarový senzor přítomnosti s detekcí pádu
 category: binary_sensor
-# Skutečně pořízený kus: SMARSECUR mmWave 24GHz radar s detekcí lidské
-# přítomnosti a pádu (Tuya Zigbee). Detekce pádu je klíčová pro asistivní scénáře.
+# Skutečně pořízený kus: VAREO MG1-6DZ, 60GHz radar s detekcí lidské
+# přítomnosti a pádu (Tuya WiFi, CZ e-shop Pamitech.cz) — funkční náhrada za
+# SMARSECUR (24GHz, jen AliExpress). Detekce pádu je klíčová pro asistivní
+# scénáře. Do platformy vstupuje přes Tuya cloud → MQTT most (driver mqtt),
+# stejně jako ostatní WiFi/Tuya zařízení v projektu — ne přes Zigbee2MQTT.
 expected_models:
   - TS0601
 

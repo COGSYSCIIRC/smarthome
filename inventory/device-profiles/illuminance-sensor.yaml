@@ -1,9 +1,11 @@
 id: illuminance-sensor
 name: Senzor osvětlení
 category: sensor
-# Skutečně pořízený kus: Xiaomi Mi Light Detection Sensor (GZCGQ01LM, Zigbee 3.0),
-# rozsah 0–83 000 lx.
+# Původně Xiaomi Mi Light Detection Sensor (GZCGQ01LM, Zigbee 3.0) — výrobcem
+# ukončen (EOL). Nahrazen HomeBrainz Mini Zigbee PIR + Lux (Tuya ZG-204ZL),
+# český e-shop, Zigbee2MQTT i ZHA kompatibilní.
 expected_models:
+  - ZG-204ZL
   - GZCGQ01LM
 
 capabilities:

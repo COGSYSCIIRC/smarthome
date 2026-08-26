@@ -65,3 +65,49 @@ bindings:
     driver: simulator
   living_wall_switch:
     driver: simulator
+  # Rozšíření: revize 2026 podle dispozice budovy (simulováno; jednotlivě lze
+  # přepnout na zigbee2mqtt při ověřování hardwaru)
+  entrance_door_aqara:
+    driver: simulator
+  entrance_door_sonoff:
+    driver: simulator
+  entrance_door_ikea:
+    driver: simulator
+  bathroom_door:
+    driver: simulator
+  living_bedroom_door:
+    driver: simulator
+  bedroom_terrace_door:
+    driver: simulator
+  kitchen_terrace_window:
+    driver: simulator
+  bedroom_window_east:
+    driver: simulator
+  living_presence_radar_linptech:
+    driver: simulator
+  demo_presence_mmwave:
+    driver: simulator
+  energy_fall_radar:
+    driver: simulator
+  energy_temperature:
+    driver: simulator
+  energy_circuit_lighting_living:
+    driver: simulator
+  energy_circuit_lighting_demo:
+    driver: simulator
+  energy_circuit_sockets_living:
+    driver: simulator
+  energy_circuit_sockets_demo:
+    driver: simulator
+  energy_circuit_kitchen_appliances:
+    driver: simulator
+  energy_circuit_bathroom:
+    driver: simulator
+  energy_circuit_water_heater:
+    driver: simulator
+  energy_circuit_hvac:
+    driver: simulator
+  energy_circuit_terrace:
+    driver: simulator
+  energy_circuit_media:
+    driver: simulator

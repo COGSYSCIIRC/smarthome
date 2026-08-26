@@ -1,10 +1,12 @@
 id: radar-presence-illuminance
 name: Radarový senzor přítomnosti s osvětlením
 category: binary_sensor
-# Skutečně pořízené kusy: MERRITEK 5.8GHz mikrovlnný radar (Tuya Zigbee) a
-# Linptech Presence Sensor ES1 (24GHz mmWave, Tuya Zigbee). Radar detekuje
-# přítomnost přesněji než PIR a měří intenzitu osvětlení.
+# Skutečně pořízené kusy: SONOFF SNZB-06P (5.8GHz, Zigbee, CZ e-shop —
+# funkční náhrada za MERRITEK) a Tuya 24G radar 0118-1 (Zigbee, CZ e-shop —
+# funkční náhrada za Linptech ES1). Radar detekuje přítomnost přesněji než
+# PIR a měří intenzitu osvětlení.
 expected_models:
+  - SNZB-06P
   - ES1
   - TS0225
 

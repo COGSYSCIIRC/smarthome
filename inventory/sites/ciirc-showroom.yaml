@@ -273,6 +273,227 @@ roles:
     entity_slug: living_wall_switch
     required: false
 
+  # --- Rozšíření: revize 2026 podle skutečné dispozice budovy ---------------
+  # Doplněné role pro zbylé kontaktní body (dveře/okna dle floor_plan.openings
+  # níže), srovnávací technologie na entrance_door a dosud nepokrytou koupelnu
+  # (area energy). Všechny nepovinné (required: false) — jde o testovací /
+  # srovnávací instance vedle existujících povinných/rozšiřujících rolí.
+
+  - id: entrance_door_aqara
+    display_name: Vstupní dveře — kontakt (Aqara T1)
+    area: entrance
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: entrance_door_sonoff
+    display_name: Vstupní dveře — kontakt (SONOFF SNZB-04P)
+    area: entrance
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: entrance_door_ikea
+    display_name: Vstupní dveře — kontakt (IKEA Parasoll)
+    area: entrance
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: bathroom_door
+    display_name: Dveře koupelny
+    area: energy
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: living_bedroom_door
+    display_name: Dveře mezi obývacím prostorem a ložnicí
+    area: living
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: bedroom_terrace_door
+    display_name: Prosklené dveře z ložnice na terasu
+    area: demo
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: kitchen_terrace_window
+    display_name: Okno z obytného prostoru na terasu
+    area: living
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: bedroom_window_east
+    display_name: Okno na východní stěně ložnice
+    area: demo
+    profile: door-contact
+    capability: contact
+    extra_capabilities:
+      - battery
+    required: false
+
+  - id: living_presence_radar_linptech
+    display_name: Radar přítomnosti 24 GHz (srovnání, obývací prostor)
+    area: living
+    profile: radar-presence-illuminance
+    capability: occupancy
+    extra_capabilities:
+      - illuminance
+    required: false
+
+  - id: demo_presence_mmwave
+    display_name: mmWave radar přítomnosti (ložnice)
+    area: demo
+    profile: radar-presence
+    capability: occupancy
+    required: false
+
+  - id: energy_fall_radar
+    display_name: Radar přítomnosti a pádu (koupelna)
+    area: energy
+    profile: radar-presence-fall
+    capability: occupancy
+    extra_capabilities:
+      - fall
+      - illuminance
+    required: false
+
+  - id: energy_temperature
+    display_name: Teplota a vlhkost v koupelně
+    area: energy
+    profile: temperature-humidity-sensor
+    capability: temperature
+    extra_capabilities:
+      - humidity
+      - battery
+    required: false
+
+  # --- Rozšíření: měření spotřeby po okruzích (SONOFF POWR320D, DIN lišta) --
+  # Přiřazení okruhů níže je PLACEHOLDER podle typického rozpisu jističů pro
+  # byt této velikosti — nahradit skutečným rozpisem z rozvaděče před
+  # commissioningem. Všechny role v area `energy` (stejná konvence jako
+  # energy_power/energy_consumption — souhrnné panelové měření, ne jen
+  # koupelna).
+
+  - id: energy_circuit_lighting_living
+    display_name: Okruh — osvětlení (kuchyň a obývací prostor)
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_lighting_demo
+    display_name: Okruh — osvětlení (ložnice a zádveří)
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_sockets_living
+    display_name: Okruh — zásuvky (kuchyň a obývací prostor)
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_sockets_demo
+    display_name: Okruh — zásuvky (ložnice)
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_kitchen_appliances
+    display_name: Okruh — kuchyňské spotřebiče (indukce/trouba)
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_bathroom
+    display_name: Okruh — koupelna
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_water_heater
+    display_name: Okruh — ohřev vody (bojler)
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_hvac
+    display_name: Okruh — vytápění/klimatizace
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_terrace
+    display_name: Okruh — terasa
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
+  - id: energy_circuit_media
+    display_name: Okruh — media/AV a síťová technika
+    area: energy
+    profile: circuit-breaker-meter
+    capability: power_state
+    extra_capabilities:
+      - power
+      - energy
+    required: false
+
 # Fyzická dřevostavba (KVH stick-frame) — byt pro asistivní technologie postavený
 # v laboratoři CIIRC. Popisné, neměnící identitu entit: logické `areas` zůstávají
 # stabilním kontraktem, místnosti se na ně jen odkazují.
