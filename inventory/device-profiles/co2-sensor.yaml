@@ -1,11 +1,18 @@
 id: co2-sensor
 name: Senzor CO2 s teplotou a vlhkostí
 category: sensor
-# Skutečně pořízené kusy: Tuya CO2 senzor NDIR (Zigbee) a Titan Products
-# TPZRCO2HT-Z3 (Zigbee 3.0, ABC autokalibrace). Měří CO2, teplotu a vlhkost.
+# Skutečně pořízený kus (obě role, living_co2 i demo_co2): Smart Air Box
+# (Tuya, Zigbee 3.0 varianta), HomeBrainz.shop (CZ). CO2 hodnota je odhad
+# z teploty/vlhkosti/VOC (0-1000 ppm), ne přímé NDIR měření — jediné
+# požadované kritérium bylo snadné napojení do Home Assistanta
+# (Zigbee2MQTT/ZHA), přesná technologie není podstatná. Dřívější kandidáti
+# (Tuya DCR-CO2, Nous E10, Titan TP-RS-CO2RHT-Z3/TPZRCO2HT-Z3) zůstávají
+# v expected_models pro zpětnou kompatibilitu.
 expected_models:
-  - TPZRCO2HT-Z3
   - TS0601
+  - E10
+  - TP-RS-CO2RHT-Z3
+  - TPZRCO2HT-Z3
 
 capabilities:
   carbon_dioxide:

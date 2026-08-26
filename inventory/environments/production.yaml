@@ -92,22 +92,21 @@ bindings:
     driver: zigbee2mqtt
     ieee_address: "0x0000000000000000"
     friendly_name: ciirc_demo_illuminance
-    expected_model: GZCGQ01LM
+    expected_model: ZG-204ZL
   living_presence_radar:
     driver: zigbee2mqtt
     ieee_address: "0x0000000000000000"
     friendly_name: ciirc_living_presence_radar
-    expected_model: TS0225
+    expected_model: SNZB-06P
   entrance_presence_radar:
     driver: zigbee2mqtt
     ieee_address: "0x0000000000000000"
     friendly_name: ciirc_entrance_presence_radar
     expected_model: ES1
   demo_fall_radar:
-    driver: zigbee2mqtt
-    ieee_address: "0x0000000000000000"
-    friendly_name: ciirc_demo_fall_radar
-    expected_model: TS0601
+    driver: mqtt
+    state_topic: ciirc/demo_fall_radar/state
+    availability_topic: ciirc/demo_fall_radar/availability
   living_presence_mmwave:
     driver: zigbee2mqtt
     ieee_address: "0x0000000000000000"
@@ -122,7 +121,7 @@ bindings:
     driver: zigbee2mqtt
     ieee_address: "0x0000000000000000"
     friendly_name: ciirc_demo_co2
-    expected_model: TPZRCO2HT-Z3
+    expected_model: TS0601
   living_air_quality:
     driver: zigbee2mqtt
     ieee_address: "0x0000000000000000"
@@ -162,3 +161,114 @@ bindings:
     state_topic: ciirc/living_wall_switch/state
     command_topic: ciirc/living_wall_switch/set
     availability_topic: ciirc/living_wall_switch/availability
+
+  # --- Rozšíření: revize 2026 podle dispozice budovy -------------------------
+  entrance_door_aqara:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_door_aqara
+    expected_model: DW-S03D
+  entrance_door_sonoff:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_door_sonoff
+    expected_model: SNZB-04P
+  entrance_door_ikea:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_entrance_door_ikea
+    expected_model: MYGGBETT  # Matter/Thread, ne Zigbee - binding driver k dořešení (PARASOLL vyřazen)
+  bathroom_door:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_bathroom_door
+    expected_model: GP-AEOMPSEU
+  living_bedroom_door:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_bedroom_door
+    expected_model: DW-S03D
+  bedroom_terrace_door:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_bedroom_terrace_door
+    expected_model: SNZB-04P
+  kitchen_terrace_window:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_kitchen_terrace_window
+    expected_model: MYGGBETT  # Matter/Thread, ne Zigbee - binding driver k dořešení (PARASOLL vyřazen)
+  bedroom_window_east:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_bedroom_window_east
+    expected_model: GP-AEOMPSEU
+  living_presence_radar_linptech:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_living_presence_radar_linptech
+    expected_model: ES1
+  demo_presence_mmwave:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_demo_presence_mmwave
+    expected_model: PS-S03D
+  energy_fall_radar:
+    driver: mqtt
+    state_topic: ciirc/energy_fall_radar/state
+    availability_topic: ciirc/energy_fall_radar/availability
+  energy_temperature:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_temperature
+    expected_model: TH-S02D
+  energy_circuit_lighting_living:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_lighting_living
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_lighting_demo:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_lighting_demo
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_sockets_living:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_sockets_living
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_sockets_demo:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_sockets_demo
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_kitchen_appliances:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_kitchen_appliances
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_bathroom:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_bathroom
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_water_heater:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_water_heater
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_hvac:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_hvac
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_terrace:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_terrace
+    expected_model: BASIC-ZB1GSP
+  energy_circuit_media:
+    driver: zigbee2mqtt
+    ieee_address: "0x0000000000000000"
+    friendly_name: ciirc_energy_circuit_media
+    expected_model: BASIC-ZB1GSP
